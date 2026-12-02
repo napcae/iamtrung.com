@@ -1,4 +1,4 @@
-import type { Metadata } from 'next'
+import type { Metadata, Viewport } from 'next'
 import { Inter, Instrument_Serif } from 'next/font/google'
 import './globals.css'
 import { Analytics } from '@/components/analytics'
@@ -20,6 +20,11 @@ const instrumentSerif = Instrument_Serif({
   variable: '--font-serif',
 })
 
+
+// Mobile browser chrome matches the page background (brand/guidelines.md §2)
+export const viewport: Viewport = {
+  themeColor: '#FAF9F6',
+}
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://iamtrung.com"),

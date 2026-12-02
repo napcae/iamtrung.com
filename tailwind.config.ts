@@ -53,17 +53,18 @@ const config = {
           DEFAULT: "hsl(var(--card))",
           foreground: "hsl(var(--card-foreground))",
         },
-        // New forest-inspired color palette
+        // Forest palette on warm white — see brand/guidelines.md §2
         earth: {
-          background: "#F8F9F7", // Light sage background
-          dark: "#1A2F23", // Deep forest for text
+          background: "#FAF9F6", // Warm white page background (not sand)
+          dark: "#1A2F23", // Deep forest for text + the one dark section
           accent: "#2F5F48", // Main forest green
-          muted: "#5A7D6A", // Muted green for secondary text
-          light: "#E8EFE9", // Light sage for cards/sections
-          green: "#3A7D5A", // Medium green accent
+          muted: "#52735F", // Muted green for secondary text (AA on both surfaces)
+          light: "#EEF1EB", // Soft warm sage for alternate sections
+          green: "#3A7D5A", // Hover only
           olive: "#4A6B3D", // Olive green accent
-          sand: "#D4C4A8", // Warm sand accent
-          clay: "#A67C52", // Terracotta accent
+          sand: "#D4C4A8", // Dividers; accent text on the dark section
+          clay: "#A67C52", // Hairline rules (non-text)
+          "clay-text": "#865F3D", // Small labels in clay (AA on both surfaces)
         },
       },
       fontFamily: {

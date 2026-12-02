@@ -3,27 +3,29 @@
 @tailwind utilities;
 
 @layer base {
+  /* shadcn/ui tokens mapped to the earth palette (brand/guidelines.md §2), so ui
+     components (outline button fill, ghost hover, focus ring) match the page */
   :root {
-    --background: 0 0% 100%;
-    --foreground: 240 10% 3.9%;
-    --card: 0 0% 100%;
-    --card-foreground: 240 10% 3.9%;
-    --popover: 0 0% 100%;
-    --popover-foreground: 240 10% 3.9%;
-    --primary: 240 5.9% 10%;
-    --primary-foreground: 0 0% 98%;
-    --secondary: 240 4.8% 95.9%;
-    --secondary-foreground: 240 5.9% 10%;
-    --muted: 240 4.8% 95.9%;
-    --muted-foreground: 240 3.8% 46.1%;
-    --accent: 240 4.8% 95.9%;
-    --accent-foreground: 240 5.9% 10%;
+    --background: 45 28.6% 97.3%; /* #FAF9F6 */
+    --foreground: 146 28.8% 14.3%; /* #1A2F23 */
+    --card: 45 28.6% 97.3%;
+    --card-foreground: 146 28.8% 14.3%;
+    --popover: 45 28.6% 97.3%;
+    --popover-foreground: 146 28.8% 14.3%;
+    --primary: 151 33.8% 27.8%; /* #2F5F48 */
+    --primary-foreground: 45 28.6% 97.3%;
+    --secondary: 90 17.6% 93.3%; /* #EEF1EB */
+    --secondary-foreground: 146 28.8% 14.3%;
+    --muted: 90 17.6% 93.3%;
+    --muted-foreground: 144 16.8% 38.6%; /* #52735F */
+    --accent: 90 17.6% 93.3%;
+    --accent-foreground: 146 28.8% 14.3%;
     --destructive: 0 84.2% 60.2%;
     --destructive-foreground: 0 0% 98%;
-    --border: 240 5.9% 90%;
-    --input: 240 5.9% 90%;
-    --ring: 240 5.9% 10%;
-    --radius: 0.5rem;
+    --border: 90 17.6% 93.3%;
+    --input: 151 33.8% 27.8%;
+    --ring: 151 33.8% 27.8%;
+    --radius: 0rem; /* square, architectural — no rounded interactive elements */
   }
 
   .dark {
@@ -62,11 +64,16 @@
   }
 }
 
-/* Unlayered — beats Tailwind utility layer, enforces Instrument Serif at natural weight */
+/* Instrument Serif ships one weight (400). Tailwind 3's @layer is not a native cascade
+   layer, so a weight class on an h1/h2 would win over this rule and make the browser
+   fake a bold (smeared, touching letters). font-synthesis: none stops that whatever
+   class is set; keep weight classes off h1/h2 anyway. Display serif is already tight,
+   so only a light -0.01em. */
 h1, h2 {
   font-family: var(--font-serif), Georgia, serif;
   font-weight: 400;
-  letter-spacing: -0.02em;
+  font-synthesis: none;
+  letter-spacing: -0.01em;
 }
 
 /* Branded documents (/d/[slug]) — markdown body styles per brand/guidelines.md */
@@ -110,7 +117,27 @@ h1, h2 {
 .branded-doc blockquote em {
   font-weight: 300;
   font-size: 0.875rem;
-  color: #5a7d6a;
+  color: #52735f;
+}
+/* Articles (essays, case studies, media): blockquotes are testimonials or pull quotes,
+   so they take the site testimonial style. /d/ documents keep the plain rule above —
+   their blockquotes also carry forwardable messages. */
+.article-quotes blockquote {
+  border-left: 2px solid #a67c52;
+}
+.article-quotes blockquote p {
+  font-family: var(--font-serif), Georgia, serif;
+  font-style: italic;
+  font-size: 1.5rem;
+  line-height: 1.375;
+}
+/* Attribution line (*Name, role* in the markdown) stays Inter, light, muted */
+.article-quotes blockquote p:has(> em:only-child) {
+  font-family: var(--font-inter), system-ui, sans-serif;
+  font-size: 0.875rem;
+}
+.article-quotes blockquote em {
+  font-family: var(--font-inter), system-ui, sans-serif;
 }
 .branded-doc strong {
   font-weight: 500;

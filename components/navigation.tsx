@@ -27,8 +27,8 @@ export function Navigation() {
     <header
       className={cn(
         "fixed top-0 w-full z-50 transition-all duration-300",
-        isOpen ? "bg-white border-b border-earth-light"
-          : scrolled ? "bg-white/95 backdrop-blur-md border-b border-earth-light"
+        isOpen ? "bg-earth-background border-b border-earth-light"
+          : scrolled ? "bg-earth-background/95 backdrop-blur-md border-b border-earth-light"
           : "bg-transparent",
       )}
     >
@@ -89,7 +89,7 @@ export function Navigation() {
       <AnimatePresence>
         {isOpen && (
           <motion.div
-            className="fixed inset-0 top-20 z-50 bg-white border-t border-earth-light shadow-lg md:hidden"
+            className="fixed inset-0 top-20 z-50 bg-earth-background border-t border-earth-light md:hidden"
             initial={{ opacity: 0, y: -8 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -8 }}

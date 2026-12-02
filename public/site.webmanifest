@@ -1,5 +1,5 @@
 {
-  "name": "Trung Nguyen | Building the Operating System of Change",
+  "name": "Trung Nguyen — Founder Bottleneck Diagnostician",
   "short_name": "Trung Nguyen",
   "icons": [
     {
@@ -13,7 +13,7 @@
       "type": "image/png"
     }
   ],
-  "theme_color": "#111111",
-  "background_color": "#111111",
+  "theme_color": "#FAF9F6",
+  "background_color": "#FAF9F6",
   "display": "standalone"
 }

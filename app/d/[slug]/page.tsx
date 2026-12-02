@@ -1,5 +1,6 @@
 import type { Metadata } from "next"
 import ReactMarkdown from "react-markdown"
+import { curlyQuotesInBlockquotes } from "@/scripts/lib/typography.mjs"
 import { getDocument, getDocumentSlugs, formatUpdated } from "@/lib/documents"
 import { defaultOgImage } from "@/lib/og"
 
@@ -54,7 +55,7 @@ export default async function DocumentPage({
       <article className="mx-auto max-w-2xl px-6 py-16 md:py-24 print:max-w-none print:px-[14mm] print:py-0">
         <header className="mb-12 print:mb-3">
           {doc.label && (
-            <p className="mb-6 text-sm uppercase tracking-wide text-earth-muted print:mb-1 print:text-[8.5pt]">
+            <p className="mb-6 text-sm font-medium uppercase tracking-widest text-earth-clay-text print:mb-1 print:text-[8.5pt]">
               {doc.label}
             </p>
           )}
@@ -73,7 +74,7 @@ export default async function DocumentPage({
         </header>
 
         <div className="branded-doc">
-          <ReactMarkdown>{doc.content}</ReactMarkdown>
+          <ReactMarkdown>{curlyQuotesInBlockquotes(doc.content)}</ReactMarkdown>
           {/* Print footer flows inside the columns so it can't orphan onto a new page */}
           <p className="mt-3 hidden border-t border-earth-sand pt-1.5 text-[8pt] text-earth-muted print:block">
             Live version: iamtrung.com/d/{doc.slug}

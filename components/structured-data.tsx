@@ -13,7 +13,7 @@ export const personSchema = {
   "@id": "https://iamtrung.com/#trung-nguyen",
   name: "Trung Nguyen",
   url: "https://iamtrung.com",
-  image: "https://iamtrung.com/me_portrait.jpeg",
+  image: "https://iamtrung.com/trung-portrait.jpg",
   jobTitle: "Founder Bottleneck Diagnostician",
   description: entityDescription,
   disambiguatingDescription:
