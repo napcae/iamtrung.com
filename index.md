@@ -10,7 +10,7 @@ You'll find out why the decisions route back to you, then we move them to the pe
 
 Before this: one of two people on Contentful's security team, then infrastructure lead at Workpath.
 
-![Portrait of Trung Nguyen](./me_portrait.jpeg)
+![Portrait of Trung Nguyen](./trung-portrait.jpg)
 
 ## This is for you if
 
@@ -56,13 +56,13 @@ Since 2025 I've run these diagnostics with founders in SaaS, legal tech, IT serv
 
 A founder, before
 
-> "Endless chaos from too many projects with the wrong people, paired with my inability to let go. Often whole workdays lost to paralysis."
+> “Endless chaos from too many projects with the wrong people, paired with my inability to let go. Often whole workdays lost to paralysis.”
 
 Alex, founder of an IT services company, client across two engagements (translated from German)
 
 A leader I hired
 
-> "I am deeply thankful for Trung Nguyen's trust in my potential and the chance to prove myself."
+> “I am deeply thankful for Trung Nguyen's trust in my potential and the chance to prove myself.”
 An engineer I hired at Workpath, writing about it years later
 
 [Read the case studies](/case-studies)
@@ -85,8 +85,8 @@ Scoped and priced per company after the diagnostic.
 
 ## Before you decide
 
-- [What happens during a Founder Bottleneck Diagnostic? →](/essays/what-happens-in-a-diagnostic)
-- [How do I know you won't just tell me I'm the bottleneck? →](/essays/not-always-the-founder)
+- [What happens during a Founder Bottleneck Diagnostic? →](/essays/what-happens-in-a-diagnostic)
+- [How do I know you won't just tell me I'm the bottleneck? →](/essays/not-always-the-founder)
 
 ## If this is your company, start with the diagnostic.
 

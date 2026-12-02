@@ -84,7 +84,7 @@ Reserve Your Spot
 
 ## What Participants Say
 
-> "Although I had seen many of the tools before, what shifted for me was Trung's way of applying them — translating ideas into real action. I was also inspired by seeing how many people around him had taken the leap to fully commit to their dreams instead of keeping it a side hustle. If someone is serious about building their own path and needs a real nudge toward action, this workshop is exactly what they need."
+> “Although I had seen many of the tools before, what shifted for me was Trung's way of applying them — translating ideas into real action. I was also inspired by seeing how many people around him had taken the leap to fully commit to their dreams instead of keeping it a side hustle. If someone is serious about building their own path and needs a real nudge toward action, this workshop is exactly what they need.”
 MinhWorkshop Participant
 
 ## Investment

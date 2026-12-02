@@ -92,7 +92,7 @@ This is not about speed. It's about presence.
 
 ## About Me
 
-![Trung Nguyen](/me_portrait.jpeg)
+![Trung Nguyen](/trung-portrait.jpg)
 
 I'm Trung — founder, angel investor, and community builder.
 

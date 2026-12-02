@@ -6,12 +6,12 @@ Trung Nguyen is a Founder Bottleneck Diagnostician. He works with founder-led co
 
 Not to be confused with Trung Nguyên, the Vietnamese coffee company.
 
-"I'm the person you call when things are moving but you're not sure you're moving in the right direction."
+“I'm the person you call when things are moving but you're not sure you're moving in the right direction.”
 
-> "He sees more than just the person that they are right now. He sees the potential…"
+> “He sees more than just the person that they are right now. He sees the potential…”
 — Michael Serpell, Planetary Productions
 
-![Portrait of Trung Nguyen](/me_portrait.jpeg)
+![Portrait of Trung Nguyen](/trung-portrait.jpg)
 
 ## What is a Founder Bottleneck Diagnostic?
 
