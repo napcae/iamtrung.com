@@ -32,19 +32,22 @@ All values are exact. Do not approximate or substitute.
 
 | Token | Role | Hex | Usage |
 |-------|------|-----|-------|
-| `background` | Page background | `#F8F9F7` | Default surface. Never busy. |
-| `text-primary` | Body + headings | `#1A2F23` | All default text |
+| `background` | Page background | `#FAF9F6` | Warm white — the first colour a visitor sees. Reads as paper, never as sand/beige. Never busy. |
+| `text-primary` | Body + headings | `#1A2F23` | All default text. Also the one dark section per page. |
 | `accent` | Brand green | `#2F5F48` | Headlines, CTAs, emphasis spans — max ~10% of text |
 | `interactive` | Hover state | `#3A7D5A` | Hover only. Never default state. |
-| `surface-alt` | Section alt bg | `#E8EFE9` | Section breaks, cards, alternating panels |
-| `text-muted` | Metadata | `#5A7D6A` | Captions, footnotes, footer nav, dates |
-| `warm-divider` | Sand | `#D4C4A8` | Dividers, decorative rules — optional |
-| `warm-text` | Clay | `#A67C52` | Use only where warmth is needed — optional |
+| `surface-alt` | Section alt bg | `#EEF1EB` | Soft warm sage — section breaks, cards, alternating panels |
+| `text-muted` | Metadata | `#52735F` | Captions, footnotes, footer nav, dates (passes WCAG AA on both surfaces) |
+| `warm-divider` | Sand | `#D4C4A8` | Dividers; secondary text/links on the dark section |
+| `warm-rule` | Clay | `#A67C52` | Hairline rules only (testimonial rule) — fails AA as text |
+| `warm-label` | Clay text | `#865F3D` | Small uppercase section labels/eyebrows (AA on both surfaces) |
 
 ### Color rules
 - `accent` (#2F5F48) is an **emphasis color**, not a body text color
 - Never two saturated greens in the same sentence or paragraph
-- High-contrast (near-black bg) sections: maximum one per page, used for rhythm only
+- **Warmth comes from neutrals and details, not a new hue.** Green stays the brand colour; clay is a supporting detail (rules, labels), never a fill. Sand/beige is never the page background.
+- No new accent hue. Premium = restraint: fewer colours used with more consistency.
+- High-contrast (near-black bg) sections: maximum one per page, used for rhythm only — on the homepage it's the closing CTA (`#1A2F23` bg, `#FAF9F6` text, light button, sand links)
 - No gradients, no duotones, no color overlays
 
 ---
@@ -62,8 +65,8 @@ All values are exact. Do not approximate or substitute.
 
 | Element | Font | Weight | Weight value | Size range | Notes |
 |---------|------|--------|-------------|------------|-------|
-| H1 / Hero | Instrument Serif | Regular | 400 | 4xl–7xl (36px–72px) | Natural weight only. Letter-spacing: -0.02em. |
-| H2 / Section | Instrument Serif | Regular | 400 | 2xl (24px) | Natural weight only. Letter-spacing: -0.02em. |
+| H1 / Hero | Instrument Serif | Regular | 400 | 4xl–7xl (36px–72px) | Natural weight only. Letter-spacing: -0.01em. Line-height ~1.08. |
+| H2 / Section | Instrument Serif | Regular | 400 | 3xl–5xl (30px–48px) | Natural weight only. Letter-spacing: -0.01em. A section title must be larger than anything inside its section. Index-page card titles: 2xl–3xl. |
 | H3 / Subhead | Inter | Medium | 500 | xl–2xl (20px–24px) | Card header. Sometimes uppercase + tracking-wide at sm size. |
 | Body | Inter | Normal | 400 | lg–xl (18px–20px) | Always readable, never thin |
 | Metadata / labels | Inter | Normal | 400 | sm (14px) | Uppercase + letter-spacing wide for section labels |
@@ -71,11 +74,11 @@ All values are exact. Do not approximate or substitute.
 | Atmospheric quote | Inter | Light + italic | 300 | lg–2xl (18px–24px) | Poetic emphasis only — not UI, not headings |
 
 ### Typography rules
-- **H1 and H2 always render in Instrument Serif at weight 400** — this is enforced by unlayered CSS in `globals.css` and overrides any Tailwind weight class on those elements. Do not attempt to bold them.
+- **H1 and H2 always render in Instrument Serif at weight 400.** Only weight 400 is loaded, so any `font-bold`/`font-semibold` makes the browser *fake* a bold (smeared, touching letters). `globals.css` sets `font-synthesis: none` on h1/h2 as a backstop, but don't put weight or `tracking-tight` classes on them — Tailwind 3 classes beat the plain `h1, h2` rule.
 - Instrument Serif italic is available and may be used for atmospheric or reflective phrases within H1/H2.
 - `font-light` (300) is **reserved for citations and poetic/reflective italic text only** — never standard UI, never buttons
 - `line-height`: relaxed (1.625) on all body copy — this is a reflection space, not a news site
-- `letter-spacing`: `-0.02em` on H1/H2, `wide` + `uppercase` on small section labels, default everywhere else
+- `letter-spacing`: `-0.01em` on H1/H2 (Instrument Serif is already a tight display face), `widest` + `uppercase` on small section labels, default everywhere else
 - Never center-align body paragraphs — only headings and pull-quotes
 
 ---
@@ -94,6 +97,8 @@ All values are exact. Do not approximate or substitute.
 ### Layout rules
 - Two-column grid for comparison/contrast content: `grid-cols-1 lg:grid-cols-2 gap-16`
 - No decorative borders, drop shadows, or gradients — space does the separating
+- Images: square corners (`border-radius: 0`), no border, no shadow — same architecture as the buttons
+- The founder's face is visible on every screen size, above or beside the hero headline — never `hidden` on mobile
 - One visual hierarchy per section — don't compete with yourself
 - Section padding `py-32` is non-negotiable — do not compress to fit more content
 
@@ -112,14 +117,16 @@ All values are exact. Do not approximate or substitute.
 | Text link | `text:#2F5F48 hover:text:#3A7D5A border-b on hover` |
 
 ### Cards / panels
-- Border: `1px solid #E8EFE9` — structural, not decorative
-- Background: `#F8F9F7` or `#E8EFE9`
+- Border: `1px solid #EEF1EB` — structural, not decorative
+- Background: `#FAF9F6` or `#EEF1EB`; square corners
 - No drop shadows
 
 ### Testimonial blocks
-- Left border accent: `4px solid #2F5F48`
-- Quote weight: Normal (400)
-- Attribution: Muted (`#5A7D6A`), small (14px)
+- Quote: Instrument Serif italic, 24–28px, line-height snug — proof gets more typographic weight than claims
+- Left rule: `2px solid #A67C52` (clay), `padding-left: 1.5rem`; attribution aligned with the quote text
+- Label above (optional): Inter, uppercase, widest tracking, clay text `#865F3D`
+- Attribution: Muted (`#52735F`), small (14–16px), Inter
+- Branded documents (`/d/`) keep the plain `4px #2F5F48` rule — their blockquotes also carry forwardable messages, not only testimonials
 
 ### Dividers
 - Color: `#D4C4A8` (sand) — optional, use sparingly
@@ -191,7 +198,7 @@ When generating any asset for this brand, apply the following context block:
 
 ```
 Brand: Trung Nguyen / iamtrung.com
-Colors: bg #F8F9F7, text #1A2F23, accent #2F5F48, hover #3A7D5A, surface #E8EFE9, muted #5A7D6A
+Colors: bg #FAF9F6 (warm white), text #1A2F23, accent #2F5F48, hover #3A7D5A, surface #EEF1EB, muted #52735F, clay rule #A67C52, clay label #865F3D
 Fonts: Instrument Serif Regular 400 (H1, H2 only) + Inter (everything else: H3 Medium 500, body Normal 400, citations Light 300 italic)
 Buttons: square corners (border-radius: 0), solid accent or outlined
 Voice: direct, honest, spacious, certain — short declaratives, contrast structure, no hype words
@@ -200,8 +207,8 @@ Never: gradients, shadows, rounded interactive elements, two greens together, bo
 ```
 
 ### Social / banner assets
-- Dominant background: `#F8F9F7` or `#1A2F23` (light or dark — one per asset)
-- Headline: Instrument Serif Regular (400), letter-spacing -0.02em, `#1A2F23` or `#F8F9F7` depending on bg
+- Dominant background: `#FAF9F6` or `#1A2F23` (light or dark — one per asset)
+- Headline: Instrument Serif Regular (400), letter-spacing -0.01em, `#1A2F23` or `#FAF9F6` depending on bg
 - Subline / body: Inter Normal (400)
 - Accent element: single use of `#2F5F48` — one word, one line, one element
 - No stock photography, no fake smiles, no gradients
@@ -214,14 +221,14 @@ Implemented in this repo — do not use Google Docs or external tools:
 - Content source of truth: `TrungOPS` (see the file's `source:` frontmatter)
 
 ### Client-facing documents (decks, proposals)
-- Cover: `#1A2F23` background, `#F8F9F7` text, `#2F5F48` accent word
-- Body slides: `#F8F9F7` background, `#1A2F23` text
-- Slide headers: Instrument Serif Regular 400, letter-spacing -0.02em
+- Cover: `#1A2F23` background, `#FAF9F6` text, `#D4C4A8` accent word (green on forest has too little contrast)
+- Body slides: `#FAF9F6` background, `#1A2F23` text
+- Slide headers: Instrument Serif Regular 400, letter-spacing -0.01em
 - Body: Inter Normal 400, 18–20px, line-height 1.625
 - No decorative elements beyond a `#D4C4A8` divider rule where structure is needed
 
 ### Email / newsletter
-- Background: `#F8F9F7`
+- Background: `#FAF9F6`
 - Max width: 600px
 - No header images — lead with text
 - CTA button: `#2F5F48` fill, white text, border-radius 0, padding 12px 24px

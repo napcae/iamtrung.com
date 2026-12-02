@@ -62,11 +62,16 @@
   }
 }
 
-/* Unlayered — beats Tailwind utility layer, enforces Instrument Serif at natural weight */
+/* Instrument Serif ships one weight (400). Tailwind 3's @layer is not a native cascade
+   layer, so a weight class on an h1/h2 would win over this rule and make the browser
+   fake a bold (smeared, touching letters). font-synthesis: none stops that whatever
+   class is set; keep weight classes off h1/h2 anyway. Display serif is already tight,
+   so only a light -0.01em. */
 h1, h2 {
   font-family: var(--font-serif), Georgia, serif;
   font-weight: 400;
-  letter-spacing: -0.02em;
+  font-synthesis: none;
+  letter-spacing: -0.01em;
 }
 
 /* Branded documents (/d/[slug]) — markdown body styles per brand/guidelines.md */
@@ -110,7 +115,7 @@ h1, h2 {
 .branded-doc blockquote em {
   font-weight: 300;
   font-size: 0.875rem;
-  color: #5a7d6a;
+  color: #52735f;
 }
 .branded-doc strong {
   font-weight: 500;

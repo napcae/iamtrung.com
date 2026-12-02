@@ -32,7 +32,7 @@ export default function TheInnernetPage() {
                   Back to Home
                 </Link>
 
-                <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold tracking-tight leading-tight">
+                <h1 className="text-4xl md:text-5xl lg:text-6xl leading-[1.08]">
                   The <span className="text-earth-accent">InnerNet</span>
                 </h1>
 
@@ -128,8 +128,8 @@ export default function TheInnernetPage() {
           <div className="w-full max-w-6xl mx-auto">
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-start">
               <div>
-                <h2 className="text-2xl font-semibold mb-8 text-earth-dark">Why I Built This</h2>
-                <div className="relative aspect-[4/3] rounded-lg overflow-hidden border border-earth-light/30 mt-8">
+                <h2 className="text-3xl md:text-4xl leading-[1.15] mb-8 text-earth-dark">Why I Built This</h2>
+                <div className="relative aspect-[4/3] overflow-hidden border border-earth-light/30 mt-8">
                   <Image
                     src="/innernet/reflection.jpg"
                     alt="Moment of reflection and clarity"
@@ -159,7 +159,7 @@ export default function TheInnernetPage() {
           <div className="w-full max-w-6xl mx-auto">
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-start">
               <div>
-                <h2 className="text-2xl font-semibold mb-16 text-earth-dark">What Makes It Different</h2>
+                <h2 className="text-3xl md:text-4xl leading-[1.15] mb-16 text-earth-dark">What Makes It Different</h2>
               </div>
 
               <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
@@ -200,9 +200,9 @@ export default function TheInnernetPage() {
           <div className="w-full max-w-6xl mx-auto">
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-start">
               <div>
-                <h2 className="text-2xl font-semibold mb-8 text-earth-dark">Weekly Reflection Session</h2>
+                <h2 className="text-3xl md:text-4xl leading-[1.15] mb-8 text-earth-dark">Weekly Reflection Session</h2>
                 <p className="text-lg text-earth-dark font-normal">The core ritual</p>
-                <div className="relative aspect-[4/3] rounded-lg overflow-hidden border border-earth-light/30 mt-8">
+                <div className="relative aspect-[4/3] overflow-hidden border border-earth-light/30 mt-8">
                   <Image
                     src="/innernet/community.jpg"
                     alt="Community gathering and connection"
@@ -257,7 +257,7 @@ export default function TheInnernetPage() {
           <div className="w-full max-w-6xl mx-auto">
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-start">
               <div>
-                <h2 className="text-2xl font-semibold mb-16 text-earth-dark">Member Stories</h2>
+                <h2 className="text-3xl md:text-4xl leading-[1.15] mb-16 text-earth-dark">Member Stories</h2>
               </div>
 
               <div className="space-y-12">
@@ -312,7 +312,7 @@ export default function TheInnernetPage() {
           <div className="w-full max-w-6xl mx-auto">
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-start">
               <div>
-                <h2 className="text-2xl font-semibold mb-8 text-earth-dark">Stay Connected</h2>
+                <h2 className="text-3xl md:text-4xl leading-[1.15] mb-8 text-earth-dark">Stay Connected</h2>
                 <p className="text-lg text-earth-dark font-normal">No spam. No pressure. Just honest conversations.</p>
               </div>
 

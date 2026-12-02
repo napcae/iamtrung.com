@@ -24,7 +24,7 @@ export default function MediaIndex() {
       <Navigation />
       <main className="flex-1">
         <section className="mx-auto max-w-2xl px-6 pt-36 pb-24">
-          <h1 className="text-4xl md:text-5xl font-bold tracking-tight leading-tight mb-6">
+          <h1 className="text-4xl md:text-5xl leading-[1.08] mb-6">
             Media appearances
           </h1>
           <p className="text-lg text-earth-muted mb-16">
@@ -34,7 +34,7 @@ export default function MediaIndex() {
             {items.map((item) => (
               <li key={item.slug}>
                 <Link href={`/media/${item.slug}`} className="group block">
-                  <h2 className="text-2xl font-semibold group-hover:text-earth-accent transition-colors">
+                  <h2 className="text-2xl md:text-3xl leading-snug group-hover:text-earth-accent transition-colors">
                     {item.title}
                   </h2>
                   <p className="mt-2 text-earth-dark">{item.description}</p>

@@ -43,9 +43,12 @@ const beforeYouDecide = [
 ]
 
 const sectionClass = "py-24 md:py-32 px-6 md:px-12 lg:px-24"
-const headingClass = "text-2xl font-semibold text-earth-dark"
+const headingClass = "text-3xl md:text-4xl lg:text-5xl leading-[1.1] text-earth-dark"
 const bodyClass = "text-xl leading-relaxed font-normal"
 const textLinkClass = "inline-flex items-center text-earth-accent hover:underline"
+const labelClass = "text-sm uppercase tracking-widest text-earth-clay-text"
+// Testimonials: serif italic with a clay hairline (brand/guidelines.md §5)
+const quoteClass = "font-serif italic text-2xl md:text-[1.75rem] leading-snug border-l-2 border-earth-clay pl-6"
 
 export default function Home() {
   return (
@@ -57,10 +60,10 @@ export default function Home() {
         {/* 1. Hero: is this about me? */}
         <AnimatedSection className="min-h-screen flex items-center relative px-6 md:px-12 lg:px-24 pt-24 lg:pt-0">
           <div className="w-full max-w-6xl mx-auto">
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
-              <div className="space-y-8">
-                <p className="text-sm uppercase tracking-widest text-earth-muted">For founders with a leadership team</p>
-                <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold tracking-tight leading-tight">
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-16 items-center">
+              <div className="space-y-8 order-2 lg:order-1">
+                <p className={labelClass}>For founders with a leadership team</p>
+                <h1 className="text-4xl md:text-5xl lg:text-6xl leading-[1.08]">
                   You hired senior leaders to own the decisions.{" "}
                   <span className="text-earth-accent">They still come back to you.</span>
                 </h1>
@@ -87,11 +90,17 @@ export default function Home() {
                   Before this: one of two people on Contentful's security team, then infrastructure lead at Workpath.
                 </p>
               </div>
-              <div className="hidden lg:block relative">
-                <div className="relative w-full max-w-[390px] mx-auto rounded-lg overflow-hidden border border-earth-light/30">
-                  <div className="relative w-full aspect-square">
-                    <Image src="./me_portrait.jpeg" alt="Portrait of Trung Nguyen" fill className="object-cover" priority />
-                  </div>
+              {/* Portrait shows on every screen size: a referred founder on a phone should see who they're dealing with */}
+              <div className="order-1 lg:order-2">
+                <div className="relative w-28 sm:w-36 lg:w-full lg:max-w-[400px] lg:ml-auto aspect-[4/5] overflow-hidden">
+                  <Image
+                    src="./trung-portrait.jpg"
+                    alt="Portrait of Trung Nguyen"
+                    fill
+                    sizes="(min-width: 1024px) 400px, 144px"
+                    className="object-cover"
+                    priority
+                  />
                 </div>
               </div>
             </div>
@@ -153,7 +162,7 @@ export default function Home() {
           <div className="w-full max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-16 items-start">
             <div>
               <h2 className={`${headingClass} mb-12`}>Someone who's sat in all three of your chairs</h2>
-              <div className="relative aspect-[3/2] rounded-lg overflow-hidden border border-earth-light/30">
+              <div className="relative aspect-[3/2] overflow-hidden">
                 <Image
                   src="./trung-roundtable.jpg"
                   alt="Trung Nguyen explaining a point at a founder roundtable"
@@ -205,14 +214,14 @@ export default function Home() {
             <h2 className={headingClass}>Who's been where you are</h2>
             <div className="space-y-12">
               <article itemScope itemType="https://schema.org/Review" className="space-y-4">
-                <p className="text-sm uppercase tracking-widest text-earth-muted">A founder, before</p>
-                <blockquote itemProp="reviewBody" className={`${bodyClass} space-y-4`}>
+                <p className={labelClass}>A founder, before</p>
+                <blockquote itemProp="reviewBody" className={`${quoteClass} space-y-4`}>
                   <p>
-                    "Endless chaos from too many projects with the wrong people, paired with my inability to let go.
-                    Often whole workdays lost to paralysis."
+                    &ldquo;Endless chaos from too many projects with the wrong people, paired with my inability to let go.
+                    Often whole workdays lost to paralysis.&rdquo;
                   </p>
                 </blockquote>
-                <footer className="text-earth-muted">
+                <footer className="text-earth-muted pl-6">
                   <cite itemProp="author" className="not-italic font-normal text-earth-dark">
                     Alex
                   </cite>
@@ -220,11 +229,11 @@ export default function Home() {
                 </footer>
               </article>
               <article className="space-y-4">
-                <p className="text-sm uppercase tracking-widest text-earth-muted">A leader I hired</p>
-                <blockquote className={bodyClass}>
-                  "I am deeply thankful for Trung Nguyen's trust in my potential and the chance to prove myself."
+                <p className={labelClass}>A leader I hired</p>
+                <blockquote className={quoteClass}>
+                  &ldquo;I am deeply thankful for Trung Nguyen's trust in my potential and the chance to prove myself.&rdquo;
                 </blockquote>
-                <footer className="text-earth-muted">An engineer I hired at Workpath, writing about it years later</footer>
+                <footer className="text-earth-muted pl-6">An engineer I hired at Workpath, writing about it years later</footer>
               </article>
               <Link href="/case-studies" className={textLinkClass}>
                 Read the case studies
@@ -280,10 +289,11 @@ export default function Home() {
           </div>
         </AnimatedSection>
 
-        {/* 8. CTA — keeps id="contact" so existing /#contact links still land here */}
-        <AnimatedSection id="contact" className={`${sectionClass} bg-earth-light`}>
+        {/* 8. CTA — keeps id="contact" so existing /#contact links still land here.
+            The page's one dark section (brand/guidelines.md §2): a deliberate change of rhythm at the decision point. */}
+        <AnimatedSection id="contact" className={`${sectionClass} bg-earth-dark text-earth-background`}>
           <div className="w-full max-w-4xl mx-auto space-y-8">
-            <h2 className="text-3xl md:text-4xl font-bold tracking-tight">
+            <h2 className="text-4xl md:text-5xl leading-[1.1]">
               If this is your company, start with the diagnostic.
             </h2>
             <p className={bodyClass}>
@@ -292,7 +302,7 @@ export default function Home() {
                 href="https://www.linkedin.com/in/ctn1991/"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-earth-accent hover:underline"
+                className="text-earth-sand underline underline-offset-4 hover:text-earth-background"
               >
                 LinkedIn
               </a>{" "}
@@ -300,12 +310,12 @@ export default function Home() {
             </p>
             <div className="flex flex-col sm:flex-row sm:items-center gap-6">
               <Link href="/founder-diagnostic">
-                <Button className="bg-earth-accent hover:bg-earth-green text-white rounded-none px-8 py-6">
+                <Button className="bg-earth-background hover:bg-white text-earth-dark rounded-none px-8 py-6">
                   Book the diagnostic
                   <ArrowRight className="ml-2 h-4 w-4" />
                 </Button>
               </Link>
-              <Link href="/d/partner-one-pager" className="text-sm text-earth-muted hover:text-earth-dark transition-colors">
+              <Link href="/d/partner-one-pager" className="text-sm text-earth-sand hover:text-earth-background transition-colors">
                 Referring a founder? Here's the one-pager →
               </Link>
             </div>

@@ -31,7 +31,7 @@ export default function ProcrastinationWorkshopPage() {
                   Back to Home
                 </Link>
 
-                <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold tracking-tight leading-tight">
+                <h1 className="text-4xl md:text-5xl lg:text-6xl leading-[1.08]">
                   Stop Planning, <span className="text-earth-accent">Start Doing</span>
                 </h1>
 
@@ -116,7 +116,7 @@ export default function ProcrastinationWorkshopPage() {
           <div className="w-full max-w-6xl mx-auto">
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-start">
               <div>
-                <h2 className="text-2xl font-semibold mb-16 text-earth-dark">What You'll Learn</h2>
+                <h2 className="text-3xl md:text-4xl leading-[1.15] mb-16 text-earth-dark">What You'll Learn</h2>
               </div>
 
               <div className="space-y-12">
@@ -172,7 +172,7 @@ export default function ProcrastinationWorkshopPage() {
           <div className="w-full max-w-6xl mx-auto">
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-start">
               <div>
-                <h2 className="text-2xl font-semibold mb-16 text-earth-dark">Workshop Details</h2>
+                <h2 className="text-3xl md:text-4xl leading-[1.15] mb-16 text-earth-dark">Workshop Details</h2>
               </div>
 
               <div className="space-y-12">
@@ -260,7 +260,7 @@ export default function ProcrastinationWorkshopPage() {
           <div className="w-full max-w-6xl mx-auto">
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-start">
               <div>
-                <h2 className="text-2xl font-semibold mb-16 text-earth-dark">What Participants Say</h2>
+                <h2 className="text-3xl md:text-4xl leading-[1.15] mb-16 text-earth-dark">What Participants Say</h2>
               </div>
 
               <div className="space-y-12">
@@ -287,7 +287,7 @@ export default function ProcrastinationWorkshopPage() {
           <div className="w-full max-w-6xl mx-auto">
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-start">
               <div>
-                <h2 className="text-2xl font-semibold mb-16 text-earth-dark">Investment</h2>
+                <h2 className="text-3xl md:text-4xl leading-[1.15] mb-16 text-earth-dark">Investment</h2>
               </div>
 
               <div className="space-y-8">
@@ -343,7 +343,7 @@ export default function ProcrastinationWorkshopPage() {
           <div className="w-full max-w-6xl mx-auto">
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-start">
               <div>
-                <h2 className="text-2xl font-semibold mb-16 text-earth-dark">FAQ</h2>
+                <h2 className="text-3xl md:text-4xl leading-[1.15] mb-16 text-earth-dark">FAQ</h2>
               </div>
 
               <div className="space-y-12">

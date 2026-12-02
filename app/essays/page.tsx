@@ -24,7 +24,7 @@ export default function EssaysIndex() {
       <Navigation />
       <main className="flex-1">
         <section className="mx-auto max-w-2xl px-6 pt-36 pb-24">
-          <h1 className="text-4xl md:text-5xl font-bold tracking-tight leading-tight mb-6">Essays</h1>
+          <h1 className="text-4xl md:text-5xl leading-[1.08] mb-6">Essays</h1>
           <p className="text-lg text-earth-muted mb-16">
             Direct answers to the questions founders actually ask — each one opens with the answer, then
             goes deep.
@@ -33,7 +33,7 @@ export default function EssaysIndex() {
             {essays.map((essay) => (
               <li key={essay.slug}>
                 <Link href={`/essays/${essay.slug}`} className="group block">
-                  <h2 className="text-2xl font-semibold group-hover:text-earth-accent transition-colors">
+                  <h2 className="text-2xl md:text-3xl leading-snug group-hover:text-earth-accent transition-colors">
                     {essay.title}
                   </h2>
                   <p className="mt-2 text-earth-dark">{essay.description}</p>

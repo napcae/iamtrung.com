@@ -32,7 +32,7 @@ export default function ReconnectVietnamPage() {
           </div>
           <div className="w-full max-w-6xl mx-auto relative z-10">
             <div className="space-y-8 max-w-3xl">
-              <h1 className="text-5xl md:text-6xl lg:text-7xl font-bold tracking-tight leading-tight">
+              <h1 className="text-5xl md:text-6xl lg:text-7xl leading-[1.08]">
                 Re:<span className="text-earth-accent">Connect</span> Vietnam
               </h1>
               <p className="text-xl md:text-2xl text-earth-dark font-normal">
@@ -80,9 +80,9 @@ export default function ReconnectVietnamPage() {
           <div className="w-full max-w-6xl mx-auto">
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-start">
               <div>
-                <h2 className="text-2xl font-semibold mb-8 text-earth-accent">Why This Exists</h2>
+                <h2 className="text-3xl md:text-4xl leading-[1.15] mb-8 text-earth-accent">Why This Exists</h2>
                 <p className="text-lg text-earth-muted font-light italic mb-4">The Human Truth</p>
-                <div className="relative aspect-[4/3] rounded-lg overflow-hidden border border-earth-light/30 mt-8">
+                <div className="relative aspect-[4/3] overflow-hidden border border-earth-light/30 mt-8">
                   <Image
                     src="/reconnect/movement-peace.jpg"
                     alt="Person finding peace through movement"
@@ -120,7 +120,7 @@ export default function ReconnectVietnamPage() {
           <div className="w-full max-w-6xl mx-auto">
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-start">
               <div>
-                <h2 className="text-2xl font-semibold mb-8 text-earth-accent">The Cause</h2>
+                <h2 className="text-3xl md:text-4xl leading-[1.15] mb-8 text-earth-accent">The Cause</h2>
                 <p className="text-lg text-earth-dark font-normal">Mental Health in Practice</p>
               </div>
               <div className="space-y-6">
@@ -169,9 +169,9 @@ export default function ReconnectVietnamPage() {
           <div className="w-full max-w-6xl mx-auto">
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-start">
               <div>
-                <h2 className="text-2xl font-semibold mb-8 text-earth-accent">The Journey</h2>
+                <h2 className="text-3xl md:text-4xl leading-[1.15] mb-8 text-earth-accent">The Journey</h2>
                 <p className="text-lg text-earth-dark font-normal">January 2025 · 6 weeks · ~2,500 km</p>
-                <div className="relative aspect-[4/3] rounded-lg overflow-hidden border border-earth-light/30 mt-8">
+                <div className="relative aspect-[4/3] overflow-hidden border border-earth-light/30 mt-8">
                   <Image
                     src="/reconnect/vietnam-road.jpg"
                     alt="Vietnam countryside road"
@@ -227,7 +227,7 @@ export default function ReconnectVietnamPage() {
           <div className="w-full max-w-6xl mx-auto">
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-start">
               <div>
-                <h2 className="text-2xl font-semibold mb-8 text-earth-accent">Where the Story Lives</h2>
+                <h2 className="text-3xl md:text-4xl leading-[1.15] mb-8 text-earth-accent">Where the Story Lives</h2>
               </div>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
                 <div className="p-6 border border-earth-light/50 bg-earth-background space-y-4">
@@ -264,8 +264,8 @@ export default function ReconnectVietnamPage() {
           <div className="w-full max-w-6xl mx-auto">
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-start">
               <div>
-                <h2 className="text-2xl font-semibold mb-8 text-earth-accent">About Me</h2>
-                <div className="relative w-32 h-32 md:w-48 md:h-48 lg:aspect-[3/4] lg:w-full lg:h-auto rounded-lg overflow-hidden border border-earth-light/30 mt-8">
+                <h2 className="text-3xl md:text-4xl leading-[1.15] mb-8 text-earth-accent">About Me</h2>
+                <div className="relative w-32 h-32 md:w-48 md:h-48 lg:aspect-[3/4] lg:w-full lg:h-auto overflow-hidden border border-earth-light/30 mt-8">
                   <Image
                     src="/me_portrait.jpeg"
                     alt="Trung Nguyen"
@@ -298,7 +298,7 @@ export default function ReconnectVietnamPage() {
         {/* Support & Gratitude */}
         <section className="py-24 px-6 md:px-12 lg:px-24 bg-earth-light">
           <div className="w-full max-w-6xl mx-auto text-center space-y-8">
-            <h2 className="text-2xl font-semibold text-earth-accent">Thank You</h2>
+            <h2 className="text-3xl md:text-4xl leading-[1.15] text-earth-accent">Thank You</h2>
             <p className="text-xl font-normal max-w-2xl mx-auto">
               This journey is supported by a small group of people and partners who believe in the mission.
             </p>
@@ -313,7 +313,7 @@ export default function ReconnectVietnamPage() {
           <div className="w-full max-w-6xl mx-auto">
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-start">
               <div>
-                <h2 className="text-2xl font-semibold mb-8 text-earth-accent">Stay Connected</h2>
+                <h2 className="text-3xl md:text-4xl leading-[1.15] mb-8 text-earth-accent">Stay Connected</h2>
                 <p className="text-lg text-earth-dark font-normal">If this resonates and you want to go deeper:</p>
               </div>
               <div className="space-y-6">

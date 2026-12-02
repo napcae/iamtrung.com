@@ -87,7 +87,7 @@ export default function FounderDiagnosticPage() {
         <section className="py-32 px-6 md:px-12 lg:px-24 min-h-[80vh] flex items-center">
           <div className="w-full max-w-4xl mx-auto">
             <div className="space-y-8">
-              <h1 className="text-4xl md:text-5xl font-normal leading-relaxed">
+              <h1 className="text-4xl md:text-5xl leading-[1.1]">
                 {hero.headline}
               </h1>
 
@@ -139,7 +139,7 @@ export default function FounderDiagnosticPage() {
                 <AlertCircle className="h-6 w-6 text-earth-accent mt-1" />
               </div>
               <div>
-                <h2 className="text-2xl font-normal mb-6 text-earth-accent">{recognition[0].headline}</h2>
+                <h2 className="text-2xl md:text-3xl leading-snug mb-6 text-earth-accent">{recognition[0].headline}</h2>
                 <div className="space-y-3 text-lg font-normal leading-relaxed text-earth-dark">
                   {recognition[0].body.map((paragraph, i) => (
                     <p key={i}>{paragraph}</p>
@@ -153,7 +153,7 @@ export default function FounderDiagnosticPage() {
         {/* Section 3: Teardown — anatomy of a diagnosis (on-page visual) */}
         <section className="py-24 px-6 md:px-12 lg:px-24">
           <div className="w-full max-w-4xl mx-auto">
-            <h2 className="text-2xl font-semibold mb-12 text-earth-accent">{teardown.sectionHeadline}</h2>
+            <h2 className="text-3xl md:text-4xl leading-[1.15] mb-12 text-earth-accent">{teardown.sectionHeadline}</h2>
 
             <div className="space-y-8">
               {/* Surface complaint */}
@@ -201,8 +201,8 @@ export default function FounderDiagnosticPage() {
               </div>
 
               {/* Closing quote */}
-              <div className="bg-earth-background rounded-lg p-8 border-l-4 border-earth-accent">
-                <blockquote className="text-xl font-normal leading-relaxed mb-4">
+              <div className="bg-earth-background p-8 border-l-2 border-earth-clay">
+                <blockquote className="font-serif italic text-2xl leading-snug mb-4">
                   &ldquo;{teardown.quote}&rdquo;
                 </blockquote>
                 <cite className="not-italic font-light text-earth-muted">— {teardown.attribution}</cite>
@@ -229,7 +229,7 @@ export default function FounderDiagnosticPage() {
             removed 2026-10-20: never a pre-purchase promise (TrungOPS strategy/positioning.md). */}
         <section className="py-24 px-6 md:px-12 lg:px-24">
           <div className="w-full max-w-4xl mx-auto">
-            <div className="aspect-video w-full max-w-2xl rounded-lg overflow-hidden border border-earth-light shadow-sm">
+            <div className="aspect-video w-full max-w-2xl overflow-hidden border border-earth-light">
               <iframe
                 src={videoEmbed.src}
                 className="w-full h-full"
@@ -242,7 +242,7 @@ export default function FounderDiagnosticPage() {
         {/* Section: What you leave with */}
         <section className="py-24 px-6 md:px-12 lg:px-24 bg-earth-light">
           <div className="w-full max-w-4xl mx-auto">
-            <h2 className="text-2xl font-semibold mb-12 text-earth-accent">{process.sectionHeadline}</h2>
+            <h2 className="text-3xl md:text-4xl leading-[1.15] mb-12 text-earth-accent">{process.sectionHeadline}</h2>
 
             <div className="space-y-12">
               <div className="flex gap-6">
@@ -279,7 +279,7 @@ export default function FounderDiagnosticPage() {
         <section className="py-24 px-6 md:px-12 lg:px-24">
           <div className="w-full max-w-4xl mx-auto">
             <div className="space-y-6 text-lg font-normal leading-relaxed">
-              <div className="bg-earth-light rounded-lg p-8 flex gap-6">
+              <div className="bg-earth-light p-8 flex gap-6">
                 <Check className="h-6 w-6 text-earth-accent flex-shrink-0 mt-1" />
                 <div>
                   <h3 className="text-sm text-earth-accent uppercase tracking-wide font-medium mb-3">Who this is for</h3>
@@ -287,7 +287,7 @@ export default function FounderDiagnosticPage() {
                 </div>
               </div>
 
-              <div className="bg-earth-light rounded-lg p-8 flex gap-6">
+              <div className="bg-earth-light p-8 flex gap-6">
                 <Network className="h-6 w-6 text-earth-accent flex-shrink-0 mt-1" />
                 <div>
                   <h3 className="text-sm text-earth-accent uppercase tracking-wide font-medium mb-3">The pattern</h3>
@@ -295,7 +295,7 @@ export default function FounderDiagnosticPage() {
                 </div>
               </div>
 
-              <div className="bg-earth-light rounded-lg p-8 flex gap-6">
+              <div className="bg-earth-light p-8 flex gap-6">
                 <TrendingUp className="h-6 w-6 text-earth-accent flex-shrink-0 mt-1" />
                 <div>
                   <h3 className="text-sm text-earth-accent uppercase tracking-wide font-medium mb-3">The cost</h3>
@@ -315,7 +315,7 @@ export default function FounderDiagnosticPage() {
           <div className="w-full max-w-2xl mx-auto text-center">
             {/* Judges' table photo (2026-10-27, TrungOPS photo bank P236): the title on the name card was printed
                 by the organiser, not us. It sits with the career line at the ask, never in the hero. */}
-            <div className="relative aspect-[4/3] w-full max-w-xl mx-auto mb-6 rounded-lg overflow-hidden border border-earth-light/30">
+            <div className="relative aspect-[4/3] w-full max-w-xl mx-auto mb-6 overflow-hidden border border-earth-light/30">
               <Image
                 src="/trung-judges-table.jpg"
                 alt="Trung Nguyen questioning a startup pitch from the judges' table, name card reading Founder Bottleneck Diagnostician"
@@ -387,8 +387,8 @@ export default function FounderDiagnosticPage() {
 
 function CaseCard({ c }: { c: (typeof caseStudies)[number] }) {
   return (
-    <div className="bg-earth-light rounded-lg p-8 border-l-4 border-earth-accent">
-      <blockquote className="text-xl font-normal leading-relaxed mb-4">
+    <div className="bg-earth-light p-8 border-l-2 border-earth-clay">
+      <blockquote className="font-serif italic text-2xl leading-snug mb-4">
         &ldquo;{c.quote}&rdquo;
       </blockquote>
       <cite className="not-italic font-light text-earth-muted block mb-6">— {c.attribution}</cite>

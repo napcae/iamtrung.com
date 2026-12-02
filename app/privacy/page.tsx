@@ -29,7 +29,7 @@ export default function PrivacyPage() {
               Back
             </Link>
 
-            <h1 className="text-4xl md:text-5xl font-bold tracking-tight leading-tight">Privacy Policy</h1>
+            <h1 className="text-4xl md:text-5xl leading-[1.08]">Privacy Policy</h1>
             <p className="text-earth-muted">Effective August 26, 2026</p>
 
             <div className="space-y-6 text-lg leading-relaxed font-normal">
@@ -40,7 +40,7 @@ export default function PrivacyPage() {
                 such as Cal.com, LinkedIn, or Substack.
               </p>
 
-              <h2 className="text-2xl font-semibold pt-4">Analytics</h2>
+              <h2 className="text-3xl leading-[1.15] pt-4">Analytics</h2>
               <p>
                 This site uses two analytics tools to understand which pages get read and where visitors
                 come from:
@@ -62,7 +62,7 @@ export default function PrivacyPage() {
                 you. Analytics data is used only to improve this site.
               </p>
 
-              <h2 className="text-2xl font-semibold pt-4">Booking a call</h2>
+              <h2 className="text-3xl leading-[1.15] pt-4">Booking a call</h2>
               <p>
                 Booking links on this site go to <strong>Cal.com</strong>, a third-party scheduling
                 service. When you book a call, the name, email, and any notes you provide are handled
@@ -71,7 +71,7 @@ export default function PrivacyPage() {
                 for that engagement.
               </p>
 
-              <h2 className="text-2xl font-semibold pt-4">Contacting me directly</h2>
+              <h2 className="text-3xl leading-[1.15] pt-4">Contacting me directly</h2>
               <p>
                 If you email{" "}
                 <a href="mailto:mail@ctnguyen.net" className="text-earth-accent hover:underline">
@@ -82,14 +82,14 @@ export default function PrivacyPage() {
                 sold, rented, or shared with third parties for their own marketing.
               </p>
 
-              <h2 className="text-2xl font-semibold pt-4">Cookies</h2>
+              <h2 className="text-3xl leading-[1.15] pt-4">Cookies</h2>
               <p>
                 This site does not use advertising or cross-site tracking cookies. Microsoft Clarity may
                 set a small number of first-party cookies to distinguish sessions; you can block these in
                 your browser without losing access to any page on this site.
               </p>
 
-              <h2 className="text-2xl font-semibold pt-4">Your rights</h2>
+              <h2 className="text-3xl leading-[1.15] pt-4">Your rights</h2>
               <p>
                 Under GDPR, you can ask for a copy of the data held about you, ask for it to be
                 corrected or deleted, or object to how it&apos;s used. To do any of that, email{" "}
@@ -99,7 +99,7 @@ export default function PrivacyPage() {
                 . Requests are handled personally, usually within a few days.
               </p>
 
-              <h2 className="text-2xl font-semibold pt-4">Changes</h2>
+              <h2 className="text-3xl leading-[1.15] pt-4">Changes</h2>
               <p>
                 If this policy changes in a way that matters, the effective date above will change too.
                 Material changes will be reflected here before they take effect.

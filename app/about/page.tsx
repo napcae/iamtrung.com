@@ -59,7 +59,7 @@ export default function AboutPage() {
               Back
             </Link>
 
-            <h1 className="text-4xl md:text-5xl font-bold tracking-tight leading-tight">
+            <h1 className="text-4xl md:text-5xl leading-[1.08]">
               Who is <span className="text-earth-accent">Trung Nguyen</span>?
             </h1>
 
@@ -82,7 +82,7 @@ export default function AboutPage() {
                   </footer>
                 </article>
               </div>
-              <div className="relative rounded-lg overflow-hidden border border-earth-light/30">
+              <div className="relative overflow-hidden border border-earth-light/30">
                 <div className="relative w-full aspect-[3/4]">
                   <Image src="/me_portrait.jpeg" alt="Portrait of Trung Nguyen" fill className="object-cover" />
                 </div>
@@ -94,7 +94,7 @@ export default function AboutPage() {
         {/* What he does */}
         <section className="py-24 px-6 md:px-12 lg:px-24 bg-earth-light">
           <div className="w-full max-w-4xl mx-auto space-y-8">
-            <h2 className="text-2xl font-semibold">What is a Founder Bottleneck Diagnostic?</h2>
+            <h2 className="text-3xl md:text-4xl leading-[1.15]">What is a Founder Bottleneck Diagnostic?</h2>
             <p className="text-xl leading-relaxed font-normal">
               A 90-minute structured session with one job: find the real constraint in a founder-led company
               and say it out loud. State the problem, pull the facts, find the gap, name the pattern, leave
@@ -125,7 +125,7 @@ export default function AboutPage() {
         {/* Who he works with */}
         <section className="py-24 px-6 md:px-12 lg:px-24">
           <div className="w-full max-w-4xl mx-auto space-y-8">
-            <h2 className="text-2xl font-semibold">Who he works with</h2>
+            <h2 className="text-3xl md:text-4xl leading-[1.15]">Who he works with</h2>
             <p className="text-xl leading-relaxed font-normal">
               Founder-led companies with customers, a team and at least one senior hire, a COO, Head of Ops, GM
               or functional head, who was meant to take decisions off the founder. The signs:
@@ -151,7 +151,7 @@ export default function AboutPage() {
             decisions/business-positioning/2026-10-20-career-arc-as-public-proof.md */}
         <section id="background" className="py-24 px-6 md:px-12 lg:px-24 bg-earth-light">
           <div className="w-full max-w-4xl mx-auto space-y-8">
-            <h2 className="text-2xl font-semibold">Background</h2>
+            <h2 className="text-3xl md:text-4xl leading-[1.15]">Background</h2>
             <p className="text-xl leading-relaxed font-normal">
               Trung Nguyen is a Vietnamese-German engineer turned diagnostician, based in Ho Chi Minh City. He
               has seen decisions route back to one person from the inside, and he has taken himself out of
@@ -187,7 +187,7 @@ export default function AboutPage() {
         {/* Where to verify */}
         <section className="py-24 px-6 md:px-12 lg:px-24">
           <div className="w-full max-w-4xl mx-auto space-y-8">
-            <h2 className="text-2xl font-semibold">Where to verify his work</h2>
+            <h2 className="text-3xl md:text-4xl leading-[1.15]">Where to verify his work</h2>
             <ul className="space-y-3 text-lg font-normal">
               <li>
                 <a

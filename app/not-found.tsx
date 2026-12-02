@@ -28,7 +28,7 @@ export default function NotFound() {
               Back to home
             </Link>
 
-            <h1 className="text-4xl md:text-5xl font-bold tracking-tight leading-tight">
+            <h1 className="text-4xl md:text-5xl leading-[1.08]">
               404 — this page doesn&apos;t exist
             </h1>
 
