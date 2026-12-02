@@ -70,21 +70,21 @@ export default function AboutPage() {
                   Not to be confused with Trung Nguyên, the Vietnamese coffee company.
                 </p>
                 <p className="text-xl leading-relaxed font-normal italic">
-                  "I'm the person you call when things are moving but you're not sure you're moving in the
-                  right direction."
+                  &ldquo;I'm the person you call when things are moving but you're not sure you're moving in the
+                  right direction.&rdquo;
                 </p>
-                <article itemScope itemType="https://schema.org/Review" className="border-l-2 border-earth-accent/30 pl-4">
-                  <blockquote itemProp="reviewBody" className="text-base leading-relaxed font-normal text-earth-muted italic">
-                    "He sees more than just the person that they are right now. He sees the potential…"
+                <article itemScope itemType="https://schema.org/Review" className="border-l-2 border-earth-clay pl-6">
+                  <blockquote itemProp="reviewBody" className="font-serif italic text-xl leading-snug text-earth-dark">
+                    &ldquo;He sees more than just the person that they are right now. He sees the potential…&rdquo;
                   </blockquote>
                   <footer className="mt-2 text-sm text-earth-muted not-italic">
                     — <cite itemProp="author">Michael Serpell</cite>, Planetary Productions
                   </footer>
                 </article>
               </div>
-              <div className="relative overflow-hidden border border-earth-light/30">
-                <div className="relative w-full aspect-[3/4]">
-                  <Image src="/me_portrait.jpeg" alt="Portrait of Trung Nguyen" fill className="object-cover" />
+              <div className="relative overflow-hidden">
+                <div className="relative w-full aspect-[4/5]">
+                  <Image src="/trung-portrait.jpg" alt="Portrait of Trung Nguyen" fill className="object-cover" />
                 </div>
               </div>
             </div>

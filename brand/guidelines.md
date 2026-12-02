@@ -48,6 +48,7 @@ All values are exact. Do not approximate or substitute.
 - **Warmth comes from neutrals and details, not a new hue.** Green stays the brand colour; clay is a supporting detail (rules, labels), never a fill. Sand/beige is never the page background.
 - No new accent hue. Premium = restraint: fewer colours used with more consistency.
 - High-contrast (near-black bg) sections: maximum one per page, used for rhythm only — on the homepage it's the closing CTA (`#1A2F23` bg, `#FAF9F6` text, light button, sand links)
+- Browser chrome (`viewport.themeColor`, `site.webmanifest`) uses the page background `#FAF9F6`
 - No gradients, no duotones, no color overlays
 
 ---
@@ -69,7 +70,8 @@ All values are exact. Do not approximate or substitute.
 | H2 / Section | Instrument Serif | Regular | 400 | 3xl–5xl (30px–48px) | Natural weight only. Letter-spacing: -0.01em. A section title must be larger than anything inside its section. Index-page card titles: 2xl–3xl. |
 | H3 / Subhead | Inter | Medium | 500 | xl–2xl (20px–24px) | Card header. Sometimes uppercase + tracking-wide at sm size. |
 | Body | Inter | Normal | 400 | lg–xl (18px–20px) | Always readable, never thin |
-| Metadata / labels | Inter | Normal | 400 | sm (14px) | Uppercase + letter-spacing wide for section labels |
+| Metadata | Inter | Normal | 400 | sm (14px) | Captions, dates, attributions — muted `#52735F` |
+| Section labels / eyebrows | Inter | Medium | 500 | sm (14px) | Uppercase + `tracking-widest`, clay text `#865F3D`. Same style everywhere (hero eyebrow, article/doc eyebrow, panel labels). Table keys (`dt`) stay muted xs. |
 | Citation / attribution | Inter | Light + italic | 300 | sm–base | Citations, testimonial attribution only |
 | Atmospheric quote | Inter | Light + italic | 300 | lg–2xl (18px–24px) | Poetic emphasis only — not UI, not headings |
 
@@ -107,7 +109,8 @@ All values are exact. Do not approximate or substitute.
 ## 5. Component Patterns
 
 ### Buttons
-- **Border radius:** `0` (square/sharp — architectural, not soft-app)
+- **Border radius:** `0` (square/sharp — architectural, not soft-app). Enforced at the source: `components/ui/button.tsx`/`input.tsx` use `rounded-none`, and `--radius` is `0`.
+- The shadcn/ui CSS variables in `globals.css` (`--background`, `--primary`, `--ring`, …) are mapped to this palette, so outline fills, ghost hovers and focus rings never fall back to stock white/grey.
 - **No rounded corners** on any interactive element (buttons, inputs)
 
 | Variant | Style |
@@ -124,7 +127,8 @@ All values are exact. Do not approximate or substitute.
 ### Testimonial blocks
 - Quote: Instrument Serif italic, 24–28px, line-height snug — proof gets more typographic weight than claims
 - Left rule: `2px solid #A67C52` (clay), `padding-left: 1.5rem`; attribution aligned with the quote text
-- Label above (optional): Inter, uppercase, widest tracking, clay text `#865F3D`
+- Label above (optional): the section-label style (Inter Medium, uppercase, widest tracking, clay text `#865F3D`)
+- Applies to every testimonial on the site (homepage, diagnostic, about, InnerNet, workshop); typographic quotes (“ ”), never straight quotes
 - Attribution: Muted (`#52735F`), small (14–16px), Inter
 - Branded documents (`/d/`) keep the plain `4px #2F5F48` rule — their blockquotes also carry forwardable messages, not only testimonials
 

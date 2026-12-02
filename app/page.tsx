@@ -46,7 +46,7 @@ const sectionClass = "py-24 md:py-32 px-6 md:px-12 lg:px-24"
 const headingClass = "text-3xl md:text-4xl lg:text-5xl leading-[1.1] text-earth-dark"
 const bodyClass = "text-xl leading-relaxed font-normal"
 const textLinkClass = "inline-flex items-center text-earth-accent hover:underline"
-const labelClass = "text-sm uppercase tracking-widest text-earth-clay-text"
+const labelClass = "text-sm font-medium uppercase tracking-widest text-earth-clay-text"
 // Testimonials: serif italic with a clay hairline (brand/guidelines.md §5)
 const quoteClass = "font-serif italic text-2xl md:text-[1.75rem] leading-snug border-l-2 border-earth-clay pl-6"
 
@@ -281,7 +281,7 @@ export default function Home() {
               {beforeYouDecide.map((item) => (
                 <li key={item.href}>
                   <Link href={item.href} className="text-xl font-normal text-earth-dark hover:text-earth-accent transition-colors">
-                    {item.title} →
+                    {item.title} →
                   </Link>
                 </li>
               ))}

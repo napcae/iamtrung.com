@@ -160,7 +160,7 @@ export default function FounderDiagnosticPage() {
               <div className="flex gap-6">
                 <MessageSquare className="h-6 w-6 text-earth-muted flex-shrink-0 mt-1" />
                 <div>
-                  <h3 className="text-sm text-earth-muted uppercase tracking-wide font-medium mb-2">The complaint, in his words</h3>
+                  <h3 className="text-sm font-medium uppercase tracking-widest text-earth-clay-text mb-2">The complaint, in his words</h3>
                   <p className="text-xl font-normal leading-relaxed text-earth-dark italic">&ldquo;{teardown.surfaceComplaint}&rdquo;</p>
                 </div>
               </div>
@@ -183,7 +183,7 @@ export default function FounderDiagnosticPage() {
               <div className="flex gap-6">
                 <Search className="h-6 w-6 text-earth-accent flex-shrink-0 mt-1" />
                 <div>
-                  <h3 className="text-sm text-earth-accent uppercase tracking-wide font-medium mb-3">{teardown.revealLabel}</h3>
+                  <h3 className="text-sm font-medium uppercase tracking-widest text-earth-clay-text mb-3">{teardown.revealLabel}</h3>
                   <ul className="space-y-3">
                     {teardown.reveal.map((fact, i) => (
                       <li key={i} className="flex items-start">
@@ -196,7 +196,7 @@ export default function FounderDiagnosticPage() {
               </div>
 
               {/* The real bottleneck */}
-              <div className="border-l-4 border-earth-accent pl-6 py-2">
+              <div className="border-l-2 border-earth-accent pl-6 py-2">
                 <p className="text-xl font-normal leading-relaxed text-earth-dark">{teardown.realBottleneck}</p>
               </div>
 
@@ -229,7 +229,7 @@ export default function FounderDiagnosticPage() {
             removed 2026-10-20: never a pre-purchase promise (TrungOPS strategy/positioning.md). */}
         <section className="py-24 px-6 md:px-12 lg:px-24">
           <div className="w-full max-w-4xl mx-auto">
-            <div className="aspect-video w-full max-w-2xl overflow-hidden border border-earth-light">
+            <div className="aspect-video w-full max-w-2xl overflow-hidden">
               <iframe
                 src={videoEmbed.src}
                 className="w-full h-full"
@@ -282,7 +282,7 @@ export default function FounderDiagnosticPage() {
               <div className="bg-earth-light p-8 flex gap-6">
                 <Check className="h-6 w-6 text-earth-accent flex-shrink-0 mt-1" />
                 <div>
-                  <h3 className="text-sm text-earth-accent uppercase tracking-wide font-medium mb-3">Who this is for</h3>
+                  <h3 className="text-sm font-medium uppercase tracking-widest text-earth-clay-text mb-3">Who this is for</h3>
                   <p>{about.whoFor}</p>
                 </div>
               </div>
@@ -290,7 +290,7 @@ export default function FounderDiagnosticPage() {
               <div className="bg-earth-light p-8 flex gap-6">
                 <Network className="h-6 w-6 text-earth-accent flex-shrink-0 mt-1" />
                 <div>
-                  <h3 className="text-sm text-earth-accent uppercase tracking-wide font-medium mb-3">The pattern</h3>
+                  <h3 className="text-sm font-medium uppercase tracking-widest text-earth-clay-text mb-3">The pattern</h3>
                   <p>{about.pattern}</p>
                 </div>
               </div>
@@ -298,7 +298,7 @@ export default function FounderDiagnosticPage() {
               <div className="bg-earth-light p-8 flex gap-6">
                 <TrendingUp className="h-6 w-6 text-earth-accent flex-shrink-0 mt-1" />
                 <div>
-                  <h3 className="text-sm text-earth-accent uppercase tracking-wide font-medium mb-3">The cost</h3>
+                  <h3 className="text-sm font-medium uppercase tracking-widest text-earth-clay-text mb-3">The cost</h3>
                   <p className="text-earth-muted">{about.math}</p>
                 </div>
               </div>
@@ -315,7 +315,7 @@ export default function FounderDiagnosticPage() {
           <div className="w-full max-w-2xl mx-auto text-center">
             {/* Judges' table photo (2026-10-27, TrungOPS photo bank P236): the title on the name card was printed
                 by the organiser, not us. It sits with the career line at the ask, never in the hero. */}
-            <div className="relative aspect-[4/3] w-full max-w-xl mx-auto mb-6 overflow-hidden border border-earth-light/30">
+            <div className="relative aspect-[4/3] w-full max-w-xl mx-auto mb-6 overflow-hidden">
               <Image
                 src="/trung-judges-table.jpg"
                 alt="Trung Nguyen questioning a startup pitch from the judges' table, name card reading Founder Bottleneck Diagnostician"

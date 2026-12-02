@@ -1,5 +1,6 @@
 import Link from "next/link"
 import ReactMarkdown from "react-markdown"
+import { curlyQuotesInBlockquotes } from "@/scripts/lib/typography.mjs"
 import { ArrowLeft } from "lucide-react"
 import { Navigation } from "@/components/navigation"
 import { SiteFooter } from "@/components/site-footer"
@@ -112,7 +113,7 @@ export function ArticlePage({ kind, slug }: { kind: ArticleKind; slug: string })
               <ArrowLeft className="mr-2 h-4 w-4" />
               {meta.indexName}
             </Link>
-            <p className="mb-4 text-sm uppercase tracking-wide text-earth-muted">{meta.label}</p>
+            <p className="mb-4 text-sm font-medium uppercase tracking-widest text-earth-clay-text">{meta.label}</p>
             <h1 className="text-4xl md:text-5xl text-earth-dark leading-[1.08]">{article.title}</h1>
             <div className="mt-6 border-b border-earth-sand pb-6">
               <p className="text-sm text-earth-muted">
@@ -139,8 +140,9 @@ export function ArticlePage({ kind, slug }: { kind: ArticleKind; slug: string })
             </div>
           </header>
 
-          <div className="branded-doc">
-            <ReactMarkdown>{article.content}</ReactMarkdown>
+          {/* article-quotes: blockquotes here are testimonials/pull quotes → testimonial style (brand/guidelines.md §5) */}
+          <div className="branded-doc article-quotes">
+            <ReactMarkdown>{curlyQuotesInBlockquotes(article.content)}</ReactMarkdown>
           </div>
 
           {/* Cluster links come from frontmatter (or a recent-siblings fallback),

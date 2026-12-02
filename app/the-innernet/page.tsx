@@ -129,7 +129,7 @@ export default function TheInnernetPage() {
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-start">
               <div>
                 <h2 className="text-3xl md:text-4xl leading-[1.15] mb-8 text-earth-dark">Why I Built This</h2>
-                <div className="relative aspect-[4/3] overflow-hidden border border-earth-light/30 mt-8">
+                <div className="relative aspect-[4/3] overflow-hidden mt-8">
                   <Image
                     src="/innernet/reflection.jpg"
                     alt="Moment of reflection and clarity"
@@ -202,7 +202,7 @@ export default function TheInnernetPage() {
               <div>
                 <h2 className="text-3xl md:text-4xl leading-[1.15] mb-8 text-earth-dark">Weekly Reflection Session</h2>
                 <p className="text-lg text-earth-dark font-normal">The core ritual</p>
-                <div className="relative aspect-[4/3] overflow-hidden border border-earth-light/30 mt-8">
+                <div className="relative aspect-[4/3] overflow-hidden mt-8">
                   <Image
                     src="/innernet/community.jpg"
                     alt="Community gathering and connection"
@@ -263,10 +263,10 @@ export default function TheInnernetPage() {
               <div className="space-y-12">
                 <article itemScope itemType="https://schema.org/Review">
                   <div className="space-y-6">
-                    <blockquote itemProp="reviewBody" className="text-xl font-normal leading-relaxed">
-                      "I'm really happy to have met you, and I think it's fantastic that you want to bring more structure to the startup scene here. I find sharing in the founder circle incredibly valuable, though it does require a certain level of trust."
+                    <blockquote itemProp="reviewBody" className="font-serif italic text-2xl leading-snug border-l-2 border-earth-clay pl-6">
+                      &ldquo;I'm really happy to have met you, and I think it's fantastic that you want to bring more structure to the startup scene here. I find sharing in the founder circle incredibly valuable, though it does require a certain level of trust.&rdquo;
                     </blockquote>
-                    <footer>
+                    <footer className="pl-6">
                       <cite itemProp="author" className="font-light">
                         Lien
                       </cite>
@@ -277,10 +277,10 @@ export default function TheInnernetPage() {
 
                 <article itemScope itemType="https://schema.org/Review">
                   <div className="space-y-6">
-                    <blockquote itemProp="reviewBody" className="text-xl font-normal leading-relaxed">
-                      "I really appreciate the format because it creates meaningful connections with people who are facing similar challenges. You can feel everyone's motivation to work on their goals, and the trust we've built makes these sessions truly valuable."
+                    <blockquote itemProp="reviewBody" className="font-serif italic text-2xl leading-snug border-l-2 border-earth-clay pl-6">
+                      &ldquo;I really appreciate the format because it creates meaningful connections with people who are facing similar challenges. You can feel everyone's motivation to work on their goals, and the trust we've built makes these sessions truly valuable.&rdquo;
                     </blockquote>
-                    <footer>
+                    <footer className="pl-6">
                       <cite itemProp="author" className="font-light">
                         Alex
                       </cite>
@@ -291,10 +291,10 @@ export default function TheInnernetPage() {
 
                 <article itemScope itemType="https://schema.org/Review">
                   <div className="space-y-6">
-                    <blockquote itemProp="reviewBody" className="text-xl font-normal leading-relaxed">
-                      "We're not in this journey alone. Everyone faces their own challenges, and knowing that others are working towards their goals makes the burden feel lighter. I appreciate how supportive we are, sharing our perspectives and decision-making processes."
+                    <blockquote itemProp="reviewBody" className="font-serif italic text-2xl leading-snug border-l-2 border-earth-clay pl-6">
+                      &ldquo;We're not in this journey alone. Everyone faces their own challenges, and knowing that others are working towards their goals makes the burden feel lighter. I appreciate how supportive we are, sharing our perspectives and decision-making processes.&rdquo;
                     </blockquote>
-                    <footer>
+                    <footer className="pl-6">
                       <cite itemProp="author" className="font-light">
                         Martin Hoang
                       </cite>

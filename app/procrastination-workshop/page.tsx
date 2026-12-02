@@ -266,10 +266,10 @@ export default function ProcrastinationWorkshopPage() {
               <div className="space-y-12">
                 <article itemScope itemType="https://schema.org/Review">
                   <div className="space-y-6">
-                    <blockquote itemProp="reviewBody" className="text-xl font-normal leading-relaxed">
-                      "Although I had seen many of the tools before, what shifted for me was Trung's way of applying them — translating ideas into real action. I was also inspired by seeing how many people around him had taken the leap to fully commit to their dreams instead of keeping it a side hustle. If someone is serious about building their own path and needs a real nudge toward action, this workshop is exactly what they need."
+                    <blockquote itemProp="reviewBody" className="font-serif italic text-2xl leading-snug border-l-2 border-earth-clay pl-6">
+                      &ldquo;Although I had seen many of the tools before, what shifted for me was Trung's way of applying them — translating ideas into real action. I was also inspired by seeing how many people around him had taken the leap to fully commit to their dreams instead of keeping it a side hustle. If someone is serious about building their own path and needs a real nudge toward action, this workshop is exactly what they need.&rdquo;
                   </blockquote>
-                  <footer>
+                  <footer className="pl-6">
                       <cite itemProp="author" className="font-light">
                         Minh
                       </cite>

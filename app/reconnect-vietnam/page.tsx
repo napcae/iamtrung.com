@@ -82,7 +82,7 @@ export default function ReconnectVietnamPage() {
               <div>
                 <h2 className="text-3xl md:text-4xl leading-[1.15] mb-8 text-earth-accent">Why This Exists</h2>
                 <p className="text-lg text-earth-muted font-light italic mb-4">The Human Truth</p>
-                <div className="relative aspect-[4/3] overflow-hidden border border-earth-light/30 mt-8">
+                <div className="relative aspect-[4/3] overflow-hidden mt-8">
                   <Image
                     src="/reconnect/movement-peace.jpg"
                     alt="Person finding peace through movement"
@@ -171,7 +171,7 @@ export default function ReconnectVietnamPage() {
               <div>
                 <h2 className="text-3xl md:text-4xl leading-[1.15] mb-8 text-earth-accent">The Journey</h2>
                 <p className="text-lg text-earth-dark font-normal">January 2025 · 6 weeks · ~2,500 km</p>
-                <div className="relative aspect-[4/3] overflow-hidden border border-earth-light/30 mt-8">
+                <div className="relative aspect-[4/3] overflow-hidden mt-8">
                   <Image
                     src="/reconnect/vietnam-road.jpg"
                     alt="Vietnam countryside road"
@@ -265,9 +265,9 @@ export default function ReconnectVietnamPage() {
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-start">
               <div>
                 <h2 className="text-3xl md:text-4xl leading-[1.15] mb-8 text-earth-accent">About Me</h2>
-                <div className="relative w-32 h-32 md:w-48 md:h-48 lg:aspect-[3/4] lg:w-full lg:h-auto overflow-hidden border border-earth-light/30 mt-8">
+                <div className="relative w-32 h-32 md:w-48 md:h-48 lg:aspect-[3/4] lg:w-full lg:h-auto overflow-hidden mt-8">
                   <Image
-                    src="/me_portrait.jpeg"
+                    src="/trung-portrait.jpg"
                     alt="Trung Nguyen"
                     fill
                     className="object-cover"
