@@ -1,98 +1,53 @@
-[Back to Home](/)
+The InnerNet
 
-# The InnerNet
+# Small rooms for founders.
 
-Sustainable High Performance
+The InnerNet is the name for the rooms I host, online and in Ho Chi Minh City. Some are about how your business is built. Some are only about slowing down for an evening. All of them are small, and all of them run on the same few rules.
 
-A calm, high-clarity community for leaders, operators, and emerging talent who want to grow from the inside out.
+[See upcoming rooms](https://luma.com/calendar/cal-Ba6Y0gdYqYZqdIP)
 
-We help you build sustainable high performance through guided reflection, emotional clarity, and shared wisdom — inner work for outer impact.
+[The monthly Founders Clinic ↓](#clinic)
 
-[Join Weekly Reflection Session](https://lu.ma/calendar/cal-Ba6Y0gdYqYZqdIP)
+Founders Clinic
 
-Weekly Ritual
+## Bring one decision that keeps coming back to you.
 
-30 Minutes
+Once a month, up to eight founders with a team meet online for an hour. Everyone names one decision that should be off their desk by now. One founder's case gets worked through live, so the room sees how the pattern gets read. You leave with one step to test, and next month starts with what happened.
 
-Global Community
+Every first Thursday · 19:00–20:00 Vietnam time (GMT+7) · online · free
 
-### Is This You?
+[Save a seat on Luma](https://luma.com/nqu5bcvm?utm_source=iamtrung&utm_medium=website&utm_content=innernet)Seats are approved by hand so the room fits. What's said in the room stays in the room.
 
-- You're ambitious but tired of burning out to achieve your goals
+Community rooms
 
-- You want high performance without losing yourself in the process
+## Some evenings have nothing to fix.
 
-- You're looking for clarity, not more tactics or hacks
+Now and then there's an in-person room in Ho Chi Minh City, like a sound meditation or a gathering at the start of the year. No hot seat and no business talk. They go on the calendar and into the WhatsApp community first.
 
-- You value depth over noise, and connection over content
+[Join the WhatsApp community](https://chat.whatsapp.com/F7bJ8CNxWqYIhZgNSjyOIv)
 
-[Join the Next Session](https://lu.ma/calendar/cal-Ba6Y0gdYqYZqdIP)
+## How every room runs
 
-## Why I Built This
+### Small on purpose
 
-![Moment of reflection and clarity](/innernet/reflection.jpg)
+Eight seats for the Clinic, and the community rooms stay small too. Everyone speaks.
 
-I built InnerNet because everywhere I looked — founders, operators, emerging talent — people were smart but stuck: high output, low clarity, and slowly burning themselves down.
+### Phones away
 
-I wanted a space where people could learn the emotional and strategic operating systems behind performance, so they could scale their lives and companies without losing themselves.
+Each room opens with one word for how you arrive. Then we start.
 
-The world doesn't need more hustle — it needs wiser operators who build from center, not chaos.
+### What's said here stays here
 
-## What Makes It Different
+I write about patterns I see, never about the people who brought them.
 
-### Spaciousness > Pressure
+### Nobody pitches
 
-A space that feels like exhaling. High standards without hardness.
+If you sell to founders, come as a founder or not at all.
 
-### Clarity > Hacks
+## Who's hosting
 
-We focus on the inner loops that power everything — identity, patterns, emotional regulation.
-
-### Connection > Content
-
-Depth without heaviness. Growth without noise. Shared wisdom over solo learning.
-
-### Character > Skills
-
-Philosophy-backed, community-fueled personal evolution for lasting change.
-
-## Weekly Reflection Session
-
-The core ritual
-
-![Community gathering and connection](/innernet/community.jpg)
-
-Every week, we slow down for 30 minutes to reset our minds and learn from each other.
-
-- → Clear mental noise
-- → Build emotional precision
-- → Reset the inner loop so the outer loop runs better
-One deep prompt. No fluff. Your weekly mindset OS upgrade.
-
-[Join the Next Session](https://lu.ma/calendar/cal-Ba6Y0gdYqYZqdIP)
-
-## Member Stories
-
-> “I'm really happy to have met you, and I think it's fantastic that you want to bring more structure to the startup scene here. I find sharing in the founder circle incredibly valuable, though it does require a certain level of trust.”
-LienFounder & InnerNet Member
-
-> “I really appreciate the format because it creates meaningful connections with people who are facing similar challenges. You can feel everyone's motivation to work on their goals, and the trust we've built makes these sessions truly valuable.”
-AlexFounder & InnerNet Member
-
-> “We're not in this journey alone. Everyone faces their own challenges, and knowing that others are working towards their goals makes the burden feel lighter. I appreciate how supportive we are, sharing our perspectives and decision-making processes.”
-Martin HoangFounder & InnerNet Member
-
-## Stay Connected
-
-No spam. No pressure. Just honest conversations.
-
-If this resonates and you want to go deeper:
-
-- 🟢 [WhatsApp community](https://chat.whatsapp.com/F7bJ8CNxWqYIhZgNSjyOIv) — low-noise, high-signal updates
-- ✉️ [The Uncomfort Zone](https://theuncomfortzone.substack.com) — reflections on work, identity, and alignment
-👉 Join if it feels right
-
-[Join the Weekly Reflection](https://lu.ma/calendar/cal-Ba6Y0gdYqYZqdIP)
+> "For many years you see something is wrong but you cannot articulate it."
+Alex, founder, after a Founders Pause roomI'm Trung Nguyen. I host these rooms, and I co-host Founders Running Club, 380 founders and builders in Ho Chi Minh City. [More about me](/about)
 
 ---
 Source: https://iamtrung.com/the-innernet

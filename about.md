@@ -54,5 +54,15 @@ Today he runs Founder Bottleneck Diagnostics and The Handoff. The work is struct
 - [Essays](/essays) — direct answers to the questions founders actually ask
 - [Media appearances](/media) — podcasts and interviews, with a summary and key questions for each
 
+Founders Clinic
+
+## Bring one decision that keeps coming back to you.
+
+Once a month, up to eight founders with a team meet online for an hour. Everyone names one decision that should be off their desk by now. One founder's case gets worked through live, so the room sees how the pattern gets read. You leave with one step to test, and next month starts with what happened.
+
+Every first Thursday · 19:00–20:00 Vietnam time (GMT+7) · online · free
+
+[Save a seat on Luma](https://luma.com/nqu5bcvm?utm_source=iamtrung&utm_medium=website&utm_content=about)Seats are approved by hand so the room fits. What's said in the room stays in the room.
+
 ---
 Source: https://iamtrung.com/about

@@ -88,6 +88,16 @@ Scoped and priced per company after the diagnostic.
 - [What happens during a Founder Bottleneck Diagnostic? →](/essays/what-happens-in-a-diagnostic)
 - [How do I know you won't just tell me I'm the bottleneck? →](/essays/not-always-the-founder)
 
+Founders Clinic
+
+## Bring one decision that keeps coming back to you.
+
+Once a month, up to eight founders with a team meet online for an hour. Everyone names one decision that should be off their desk by now. One founder's case gets worked through live, so the room sees how the pattern gets read. You leave with one step to test, and next month starts with what happened.
+
+Every first Thursday · 19:00–20:00 Vietnam time (GMT+7) · online · free
+
+[Save a seat on Luma](https://luma.com/nqu5bcvm?utm_source=iamtrung&utm_medium=website&utm_content=home)Seats are approved by hand so the room fits. What's said in the room stays in the room.
+
 ## If this is your company, start with the diagnostic.
 
 90 minutes, €750, book and pay directly. Or message me on [LinkedIn](https://www.linkedin.com/in/ctn1991/) with the word "diagnostic" and one line on what keeps coming back to you.
