@@ -34,7 +34,7 @@ function nextClinicLabel(now: Date = new Date()) {
 }
 
 type ClinicInviteProps = {
-  placement: 'home' | 'about'
+  placement: 'home' | 'about' | 'innernet'
   className?: string
 }
 
