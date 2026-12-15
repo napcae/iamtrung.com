@@ -5,6 +5,7 @@ import { ArrowRight, ArrowLeft } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { Navigation } from "@/components/navigation"
 import { SocialIcons } from "@/components/social-icons"
+import { ClinicInvite } from "@/components/clinic-invite"
 import { entityDescription, personSchema } from "@/components/structured-data"
 import { defaultOgImage } from "@/lib/og"
 
@@ -239,6 +240,9 @@ export default function AboutPage() {
             </ul>
           </div>
         </section>
+
+        {/* The monthly open room (TrungOPS pipeline/flow.md #GTM motion) */}
+        <ClinicInvite placement="about" />
       </main>
 
       <SiteFooter />
