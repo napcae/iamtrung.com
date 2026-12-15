@@ -1,18 +1,37 @@
 'use client'
 
+import { useEffect, useState } from 'react'
 import { ArrowRight } from 'lucide-react'
 import { TrackedLink } from '@/components/tracked-link'
 
 // The monthly Founders Clinic: the open room that comes before any 1:1.
 // Copy source of truth: TrungOPS partnerships/host-clinic-q4-run-plan-and-drafts.md
 // (*Founders Clinic, recurring Luma page*); motion: TrungOPS pipeline/flow.md (#GTM motion).
-// One link everywhere: the recurring Luma page. Dates come from the embedded Luma calendar,
-// so nothing here goes stale between deploys.
+// One link everywhere: the recurring Luma page.
 
 const LUMA_URL = 'https://luma.com/nqu5bcvm'
 
-// Luma calendar embed, filtered to the Clinic tag (from Trung, 2026-12-15).
-const LUMA_EMBED = 'https://luma.com/embed/calendar/cal-Ba6Y0gdYqYZqdIP/events?tag=tag-GUibudH0AELWVU6'
+// No Luma iframe (tried 2026-12-15): it rendered blank on mobile until scrolled, and on desktop it brought
+// Luma's own tags ("workshop", "Near Capacity") into the page. The date is computed from the fixed rhythm;
+// the Luma page stays the one place to register.
+
+// First Thursday of the month, 19:00–20:00 Vietnam time (UTC+7) = 12:00–13:00 UTC.
+function firstThursdayEndUtc(year: number, month: number) {
+  const firstDay = new Date(Date.UTC(year, month, 1)).getUTCDay()
+  const day = 1 + ((4 - firstDay + 7) % 7)
+  return new Date(Date.UTC(year, month, day, 13, 0))
+}
+
+function nextClinicLabel(now: Date = new Date()) {
+  let end = firstThursdayEndUtc(now.getUTCFullYear(), now.getUTCMonth())
+  if (end <= now) end = firstThursdayEndUtc(now.getUTCFullYear(), now.getUTCMonth() + 1)
+  return new Intl.DateTimeFormat('en-GB', {
+    weekday: 'long',
+    day: 'numeric',
+    month: 'long',
+    timeZone: 'Asia/Ho_Chi_Minh',
+  }).format(end)
+}
 
 type ClinicInviteProps = {
   placement: 'home' | 'about'
@@ -20,6 +39,10 @@ type ClinicInviteProps = {
 }
 
 export function ClinicInvite({ placement, className = '' }: ClinicInviteProps) {
+  // Computed after mount, so the static export never ships a stale date.
+  const [next, setNext] = useState<string | null>(null)
+  useEffect(() => setNext(nextClinicLabel()), [])
+
   const href = `${LUMA_URL}?utm_source=iamtrung&utm_medium=website&utm_content=${placement}`
 
   return (
@@ -38,7 +61,7 @@ export function ClinicInvite({ placement, className = '' }: ClinicInviteProps) {
             how the pattern gets read. You leave with one step to test, and next month starts with what happened.
           </p>
           <p className="text-lg text-earth-muted">
-            Every first Thursday · 19:00–20:00 Vietnam time (GMT+7) · online · free
+            {next ? <>Next: {next} · </> : null}Every first Thursday · 19:00–20:00 Vietnam time (GMT+7) · online · free
           </p>
           <TrackedLink
             href={href}
@@ -53,12 +76,6 @@ export function ClinicInvite({ placement, className = '' }: ClinicInviteProps) {
           <p className="text-sm text-earth-muted">
             Seats are approved by hand so the room fits. What's said in the room stays in the room.
           </p>
-          <iframe
-            src={LUMA_EMBED}
-            title="Upcoming Founders Clinic dates on Luma"
-            loading="lazy"
-            className="w-full h-[450px] border border-earth-sand/60 bg-white"
-          />
         </div>
       </div>
     </section>
