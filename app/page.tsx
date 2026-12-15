@@ -5,6 +5,7 @@ import { SiteFooter } from "@/components/site-footer"
 import { Button } from "@/components/ui/button"
 import { Navigation } from "@/components/navigation"
 import { AnimatedSection } from "@/components/animated-section"
+import { ClinicInvite } from "@/components/clinic-invite"
 import { StructuredData, entityDescription } from "@/components/structured-data"
 import { defaultOgImage, homeOgDescription } from "@/lib/og"
 
@@ -288,6 +289,10 @@ export default function Home() {
             </ul>
           </div>
         </AnimatedSection>
+
+        {/* 7b. The monthly open room: the step before a 1:1 for founders not ready to buy
+            (TrungOPS pipeline/flow.md #GTM motion). Never on /founder-diagnostic. */}
+        <ClinicInvite placement="home" />
 
         {/* 8. CTA — keeps id="contact" so existing /#contact links still land here.
             The page's one dark section (brand/guidelines.md §2): a deliberate change of rhythm at the decision point. */}
