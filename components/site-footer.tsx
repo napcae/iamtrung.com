@@ -19,6 +19,7 @@ const LINKS: { href: string; label: string }[] = [
   { href: "/case-studies", label: "Case studies" },
   { href: "/essays/what-happens-in-a-diagnostic", label: "FAQ" },
   { href: "/media", label: "Media" },
+  { href: "/clinic", label: "Clinic" },
   { href: "/the-innernet", label: "InnerNet" },
   { href: "/#contact", label: "Contact" },
 ]
