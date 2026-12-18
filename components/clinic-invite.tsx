@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from 'react'
 import { ArrowRight } from 'lucide-react'
+import Link from 'next/link'
 import { TrackedLink } from '@/components/tracked-link'
 
 // The monthly Founders Clinic: the open room that comes before any 1:1.
@@ -34,7 +35,7 @@ function nextClinicLabel(now: Date = new Date()) {
 }
 
 type ClinicInviteProps = {
-  placement: 'home' | 'about' | 'innernet'
+  placement: 'home' | 'about' | 'innernet' | 'clinic'
   className?: string
 }
 
@@ -44,15 +45,17 @@ export function ClinicInvite({ placement, className = '' }: ClinicInviteProps) {
   useEffect(() => setNext(nextClinicLabel()), [])
 
   const href = `${LUMA_URL}?utm_source=iamtrung&utm_medium=website&utm_content=${placement}`
+  // On /clinic this section is the top of the page, so its heading is the page's h1.
+  const Heading = placement === 'clinic' ? 'h1' : 'h2'
 
   return (
     <section id="clinic" className={`py-24 md:py-32 px-6 md:px-12 lg:px-24 bg-earth-light ${className}`}>
       <div className="w-full max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-16 items-start">
         <div className="space-y-4">
           <p className="text-sm font-medium uppercase tracking-widest text-earth-clay-text">Founders Clinic</p>
-          <h2 className="text-3xl md:text-4xl lg:text-5xl leading-[1.1] text-earth-dark">
+          <Heading className="text-3xl md:text-4xl lg:text-5xl leading-[1.1] text-earth-dark">
             Bring one decision that keeps coming back to you.
-          </h2>
+          </Heading>
         </div>
         <div className="space-y-6">
           <p className="text-xl leading-relaxed font-normal">
@@ -76,6 +79,13 @@ export function ClinicInvite({ placement, className = '' }: ClinicInviteProps) {
           <p className="text-sm text-earth-muted">
             Seats are approved by hand so the room fits. What's said in the room stays in the room.
           </p>
+          {placement !== 'clinic' ? (
+            <p className="text-sm">
+              <Link href="/clinic#rooms" className="text-earth-accent hover:underline">
+                Notes from every room so far →
+              </Link>
+            </p>
+          ) : null}
         </div>
       </div>
     </section>
