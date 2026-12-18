@@ -98,6 +98,8 @@ Every first Thursday · 19:00–20:00 Vietnam time (GMT+7) · online · free
 
 [Save a seat on Luma](https://luma.com/nqu5bcvm?utm_source=iamtrung&utm_medium=website&utm_content=home)Seats are approved by hand so the room fits. What's said in the room stays in the room.
 
+[Notes from every room so far →](/clinic#rooms)
+
 ## If this is your company, start with the diagnostic.
 
 90 minutes, €750, book and pay directly. Or message me on [LinkedIn](https://www.linkedin.com/in/ctn1991/) with the word "diagnostic" and one line on what keeps coming back to you.

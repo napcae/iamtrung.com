@@ -50,6 +50,8 @@ If this policy changes in a way that matters, the effective date above will chan
 
 [Media](/media)
 
+[Clinic](/clinic)
+
 [InnerNet](/the-innernet)
 
 [Contact](/#contact)

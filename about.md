@@ -64,5 +64,7 @@ Every first Thursday · 19:00–20:00 Vietnam time (GMT+7) · online · free
 
 [Save a seat on Luma](https://luma.com/nqu5bcvm?utm_source=iamtrung&utm_medium=website&utm_content=about)Seats are approved by hand so the room fits. What's said in the room stays in the room.
 
+[Notes from every room so far →](/clinic#rooms)
+
 ---
 Source: https://iamtrung.com/about
