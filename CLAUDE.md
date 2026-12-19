@@ -113,6 +113,37 @@ nav or sitemap), forwarded person to person. Do not put them in Google Docs.
 - Styling: `.branded-doc` in `app/globals.css`, per `brand/guidelines.md`; testimonial attributions are italicized in the markdown and render as citations
 - Updating content never changes the URL — that's the point
 
+## 3D parallax easter egg
+
+Hidden, off by default, site-wide (mounted in `app/layout.tsx`). Toggle: Konami code
+(↑ ↑ ↓ ↓ ← → ← → B A), five quick taps on the homepage portrait (`data-p3d-trigger`), the
+footer glyph (`data-p3d-toggle`, a real button), or `?3d`. Esc / "Turn off" leaves it.
+Internal note (all triggers, breadcrumbs, analytics events, privacy promises):
+`TrungOPS/context/website/easter-egg.md`. Keep it in step when any of these change.
+
+- Breadcrumbs: console whisper, "Two more. / One more." while tapping the portrait, the footer
+  glyph, "You found it." on a find. Swetrix `easter_egg_3d` records `via` (konami · taps ·
+  footer · url); `easter_egg_3d_camera` when head tracking starts
+- `SiteFooter` must render outside `<main>`: inside it, the footer picks up depth effects and
+  leaks into the page's markdown sibling (fixed on `/privacy`, 2026-12-19)
+
+- Input, best first, falling back per frame: webcam head tracking → phone tilt → mouse → idle drift
+- `components/parallax-easter-egg.tsx` (toggle, inputs, chip) · `lib/parallax/head-tracker.ts`
+  (camera + on-device MediaPipe face detector) · `lib/parallax/signal.mjs` (pure maths, tested)
+- Depth is CSS only (`app/globals.css`, "3D parallax easter egg"): h1/h2/h3, uppercase labels,
+  quote text and images get automatic depth; add `data-depth` + `style={{ "--d": n }}` for
+  anything else. Keep buttons and links at depth 0. Floating text casts a shadow that stays on
+  the page; framed photos get a window effect + glass glare
+- The room: `lib/parallax/room.ts` mounts a true-perspective box (grid walls, targets hanging on
+  strings with floor shadows) behind the page's first `main section` (or `[data-p3d-room]`),
+  re-homed on client navigation. Targets are placed to stay clear of the copy at full depth;
+  check desktop + phone screenshots if a hero layout changes
+- MediaPipe runtime is self-hosted: `scripts/copy-mediapipe-wasm.mjs` copies it from
+  `node_modules` into `public/mediapipe/wasm/` (gitignored) before `dev` and `build`. The model
+  `public/mediapipe/blaze_face_short_range.tflite` is committed. Never switch to the CDN
+- Camera frames never leave the device and are never drawn on the page; disclosed on `/privacy`
+  ("The hidden 3D mode"). Change that section if the behaviour changes
+
 ## Analytics
 
 Both in `components/analytics.tsx`:

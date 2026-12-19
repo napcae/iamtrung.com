@@ -63,7 +63,9 @@ export default function Home() {
           <div className="w-full max-w-6xl mx-auto">
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-16 items-center">
               <div className="space-y-8 order-2 lg:order-1">
-                <p className={labelClass}>For founders with a leadership team</p>
+                <p className={labelClass} data-depth style={{ ["--d" as string]: 1.5 }}>
+                  For founders with a leadership team
+                </p>
                 <h1 className="text-4xl md:text-5xl lg:text-6xl leading-[1.08]">
                   You hired senior leaders to own the decisions.{" "}
                   <span className="text-earth-accent">They still come back to you.</span>
@@ -91,9 +93,14 @@ export default function Home() {
                   Before this: one of two people on Contentful's security team, then infrastructure lead at Workpath.
                 </p>
               </div>
-              {/* Portrait shows on every screen size: a referred founder on a phone should see who they're dealing with */}
+              {/* Portrait shows on every screen size: a referred founder on a phone should see who they're dealing with.
+                  data-p3d-trigger: five quick taps toggle the 3D easter egg (components/parallax-easter-egg.tsx). */}
               <div className="order-1 lg:order-2">
-                <div className="relative w-28 sm:w-36 lg:w-full lg:max-w-[400px] lg:ml-auto aspect-[4/5] overflow-hidden">
+                <div
+                  data-p3d-trigger
+                  data-depth
+                  style={{ ["--d" as string]: -1 }}
+                  className="relative w-28 sm:w-36 lg:w-full lg:max-w-[400px] lg:ml-auto aspect-[4/5] overflow-hidden">
                   <Image
                     src="./trung-portrait.jpg"
                     alt="Portrait of Trung Nguyen"

@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from 'next'
 import { Inter, Instrument_Serif } from 'next/font/google'
 import './globals.css'
 import { Analytics } from '@/components/analytics'
+import { ParallaxEasterEgg } from '@/components/parallax-easter-egg'
 import { entityDescription } from '@/components/structured-data'
 import { defaultOgImage, homeOgDescription } from '@/lib/og'
 
@@ -59,6 +60,7 @@ export default function RootLayout({
       <body className={inter.className}>
         {children}
         <Analytics />
+        <ParallaxEasterEgg />
       </body>
     </html>
   )

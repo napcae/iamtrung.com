@@ -82,6 +82,17 @@ export default function PrivacyPage() {
                 sold, rented, or shared with third parties for their own marketing.
               </p>
 
+              <h2 className="text-3xl leading-[1.15] pt-4">The hidden 3D mode</h2>
+              <p>
+                This site has an optional, hidden 3D mode. It stays off unless you switch it on yourself.
+                If you do, your browser asks whether this page may use your camera, so it can follow where
+                your head is. The camera image is processed entirely on your device, by a face detector
+                loaded from this site. It is never shown, recorded, stored, or sent anywhere, and the camera
+                switches off when you turn the mode off or leave the tab. If you say no, or have no camera,
+                the mode follows your mouse or how you tilt your phone instead. Analytics only records that
+                the mode was switched on.
+              </p>
+
               <h2 className="text-3xl leading-[1.15] pt-4">Cookies</h2>
               <p>
                 This site does not use advertising or cross-site tracking cookies. Microsoft Clarity may
@@ -107,9 +118,9 @@ export default function PrivacyPage() {
             </div>
           </div>
         </section>
-
-        <SiteFooter />
       </main>
+
+      <SiteFooter />
     </div>
   )
 }

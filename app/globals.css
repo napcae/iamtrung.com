@@ -209,3 +209,236 @@ h1, h2 {
     font-size: 8pt;
   }
 }
+
+/* ---------------------------------------------------------------------------
+   3D parallax easter egg (components/parallax-easter-egg.tsx)
+   Off by default: nothing here applies until html.parallax-3d is set.
+   --p3d-x / --p3d-y: viewer position in [-1, 1]; --p3d-z: leaning in;
+   --p3d-reveal: 0 = flat page, 1 = full depth (springs open, folds shut).
+   --d: depth. Positive floats in front of the screen and moves against the viewer,
+   negative sits behind it and moves with them, 0 is the screen plane.
+   Body text, buttons and links get no depth: reading and clicking never chase the effect.
+   --------------------------------------------------------------------------- */
+html.parallax-3d main {
+  --p3d-unit: 8px; /* shift per unit of depth at full lean */
+  overflow-x: clip;
+}
+@media (max-width: 640px) {
+  /* Phone gutters are 24px: keep the frontmost layer well inside them. */
+  html.parallax-3d main {
+    --p3d-unit: 4.5px;
+  }
+}
+
+/* Depth map: the headline leads, then the eyebrow label, section heads and the words
+   inside quotes; photos sit behind the glass. */
+html.parallax-3d main h1 {
+  --d: 3.2;
+}
+html.parallax-3d main h2 {
+  --d: 2.2;
+}
+html.parallax-3d main p.uppercase {
+  --d: 1.8;
+}
+html.parallax-3d main blockquote > p {
+  --d: 1.6;
+}
+html.parallax-3d main blockquote:not(:has(p)) {
+  --d: 1.6;
+}
+html.parallax-3d main h3 {
+  --d: 1.3;
+}
+html.parallax-3d main img:not([data-nimg="fill"]) {
+  --d: -1.5;
+}
+
+html.parallax-3d main h1,
+html.parallax-3d main h2,
+html.parallax-3d main h3,
+html.parallax-3d main p.uppercase,
+html.parallax-3d main blockquote > p,
+html.parallax-3d main img:not([data-nimg="fill"]),
+html.parallax-3d main [data-depth] {
+  --lift: calc(var(--d) * var(--p3d-reveal, 1));
+  translate: calc(var(--p3d-x) * var(--lift) * -1 * var(--p3d-unit))
+    calc(var(--p3d-y) * var(--lift) * -1 * var(--p3d-unit));
+  scale: calc(1 + var(--p3d-z) * var(--lift) * 0.012);
+  will-change: translate, scale;
+}
+html.parallax-3d main blockquote:not(:has(p)) {
+  --lift: calc(var(--d) * var(--p3d-reveal, 1));
+  translate: calc(var(--p3d-x) * var(--lift) * -1 * var(--p3d-unit))
+    calc(var(--p3d-y) * var(--lift) * -1 * var(--p3d-unit));
+}
+
+/* Moving cast shadows (Kersten, Mamassian & Knill, 1997): the words lift off the page and
+   their shadow lags behind on the paper. A fully physical shadow (cancelling the whole
+   shift) reads as doubled text, so it moves 40% of the way. Higher text throws a softer,
+   lower shadow, as a real one would. The quote hairline stays put. */
+html.parallax-3d main h1,
+html.parallax-3d main h2,
+html.parallax-3d main h3,
+html.parallax-3d main p.uppercase,
+html.parallax-3d main blockquote > p,
+html.parallax-3d main blockquote:not(:has(p)) {
+  text-shadow: calc(var(--p3d-x) * var(--lift) * var(--p3d-unit) * 0.4)
+    calc(var(--p3d-y) * var(--lift) * var(--p3d-unit) * 0.4 + var(--lift) * 1.2px) calc(var(--lift) * 3.5px)
+    var(--p3d-shadow, rgb(26 47 35 / 0.11));
+}
+html.parallax-3d main .bg-earth-dark {
+  --p3d-shadow: rgb(0 0 0 / 0.45);
+}
+
+/* Framed photos read as a window: the picture sits well behind the frame and moves with
+   the viewer inside it. Next/Image "fill" images always sit in a positioned frame.
+   Percentages are of the image itself: scaled to at least 114% there is a 7% margin per
+   side, and the shift never exceeds 6%, so the frame never shows an empty edge. */
+html.parallax-3d main img[data-nimg="fill"] {
+  translate: calc(var(--p3d-x) * 6% * var(--p3d-reveal, 1)) calc(var(--p3d-y) * 6% * var(--p3d-reveal, 1));
+  scale: calc(1 + 0.16 * var(--p3d-reveal, 1) - max(var(--p3d-z), 0) * 0.02);
+  will-change: translate, scale;
+}
+/* ...behind glass: a glare that slides against the viewer, and the inside wall of the
+   recess showing on the far side. */
+html.parallax-3d main :has(> img[data-nimg="fill"])::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: min(1, var(--p3d-reveal, 1));
+  background:
+    radial-gradient(
+      circle at calc(50% - var(--p3d-x) * 75%) calc(25% - var(--p3d-y) * 55%),
+      rgb(255 255 255 / 0.3),
+      transparent 45%
+    ),
+    linear-gradient(
+      115deg,
+      transparent calc(42% - var(--p3d-x) * 30%),
+      rgb(255 255 255 / 0.14) calc(50% - var(--p3d-x) * 30%),
+      transparent calc(58% - var(--p3d-x) * 30%)
+    );
+  box-shadow: inset calc(var(--p3d-x) * 14px) calc(var(--p3d-y) * 14px) 26px rgb(26 47 35 / 0.32);
+}
+
+/* The room: a receding box behind the first section (lib/parallax/room.ts). Its front
+   edges are the section's edges on the screen plane; everything else is true perspective. */
+.p3d-room-host {
+  position: relative;
+  isolation: isolate;
+}
+.p3d-room {
+  --depth: calc(var(--rd) * var(--p3d-reveal, 1));
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+  perspective: 820px;
+  opacity: min(1, calc(var(--p3d-reveal, 1) * 1.6));
+}
+.p3d-wall {
+  --grid: rgb(47 95 72 / 0.17);
+  position: absolute;
+  background-image:
+    linear-gradient(to right, var(--grid) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid) 1px, transparent 1px);
+  background-size: 72px 72px;
+}
+.p3d-wall-back {
+  --grid: rgb(47 95 72 / 0.1);
+  inset: 0;
+  transform: translateZ(calc(-1 * var(--depth)));
+  /* Fog toward the middle keeps the copy in front of it clean. */
+  -webkit-mask-image: radial-gradient(ellipse 55% 55% at 50% 50%, transparent 30%, #000 100%);
+  mask-image: radial-gradient(ellipse 55% 55% at 50% 50%, transparent 30%, #000 100%);
+}
+.p3d-wall-left,
+.p3d-wall-right {
+  top: 0;
+  bottom: 0;
+  width: var(--depth);
+  transform: translateZ(calc(var(--depth) / -2)) rotateY(90deg);
+}
+.p3d-wall-left {
+  left: calc(var(--depth) / -2);
+}
+.p3d-wall-right {
+  right: calc(var(--depth) / -2);
+}
+.p3d-wall-top,
+.p3d-wall-bottom {
+  left: 0;
+  right: 0;
+  height: var(--depth);
+  transform: translateZ(calc(var(--depth) / -2)) rotateX(90deg);
+}
+.p3d-wall-top {
+  top: calc(var(--depth) / -2);
+}
+.p3d-wall-bottom {
+  bottom: calc(var(--depth) / -2);
+}
+
+/* Targets hanging in the room like a mobile: each on a string from the ceiling, each
+   casting a soft shadow straight down onto the floor grid (light from above), the
+   ball-in-a-box cue. --tz < 0 hangs behind the glass, --tz > 0 floats in front of it. */
+.p3d-tile,
+.p3d-shadow,
+.p3d-string {
+  --z: calc(var(--tz) * var(--p3d-reveal, 1));
+  position: absolute;
+  left: var(--tx);
+}
+.p3d-tile {
+  top: var(--ty);
+  width: var(--ts);
+  height: var(--ts);
+  margin: calc(var(--ts) / -2) 0 0 calc(var(--ts) / -2);
+  transform: translateZ(var(--z));
+}
+.p3d-tile-sage {
+  background: #eef1eb;
+  border: 1px solid rgb(47 95 72 / 0.45);
+}
+.p3d-tile-clay {
+  border: 1.5px solid #a67c52;
+}
+.p3d-tile-solid {
+  background: #2f5f48;
+}
+.p3d-tile-line {
+  background: rgb(250 249 246 / 0.6);
+  border: 1px solid rgb(47 95 72 / 0.35);
+}
+.p3d-string {
+  top: 0;
+  width: 1px;
+  height: calc(var(--ty) - var(--ts) / 2);
+  background: rgb(47 95 72 / 0.3);
+  transform: translateZ(var(--z));
+}
+.p3d-shadow {
+  bottom: 0;
+  width: calc(var(--ts) * 1.6);
+  height: calc(var(--ts) * 1.1);
+  margin: 0 0 calc(var(--ts) * -0.55) calc(var(--ts) * -0.8);
+  background: radial-gradient(closest-side, rgb(26 47 35 / 0.22), rgb(26 47 35 / 0.08) 60%, transparent);
+  transform: translateZ(var(--z)) rotateX(90deg);
+}
+@media (max-width: 1023px) {
+  .p3d-wide {
+    display: none;
+  }
+}
+@media (max-width: 640px) {
+  /* On a phone the side walls run behind the copy: fainter grid, same depth. */
+  .p3d-wall {
+    --grid: rgb(47 95 72 / 0.09);
+  }
+  .p3d-wall-back {
+    --grid: rgb(47 95 72 / 0.06);
+  }
+}
