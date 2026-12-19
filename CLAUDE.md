@@ -116,8 +116,16 @@ nav or sitemap), forwarded person to person. Do not put them in Google Docs.
 ## 3D parallax easter egg
 
 Hidden, off by default, site-wide (mounted in `app/layout.tsx`). Toggle: Konami code
-(↑ ↑ ↓ ↓ ← → ← → B A), five quick taps on the homepage portrait (`data-p3d-trigger`), or `?3d`.
-Esc / "Turn off" leaves it.
+(↑ ↑ ↓ ↓ ← → ← → B A), five quick taps on the homepage portrait (`data-p3d-trigger`), the
+footer glyph (`data-p3d-toggle`, a real button), or `?3d`. Esc / "Turn off" leaves it.
+Internal note (all triggers, breadcrumbs, analytics events, privacy promises):
+`TrungOPS/context/website/easter-egg.md`. Keep it in step when any of these change.
+
+- Breadcrumbs: console whisper, "Two more. / One more." while tapping the portrait, the footer
+  glyph, "You found it." on a find. Swetrix `easter_egg_3d` records `via` (konami · taps ·
+  footer · url); `easter_egg_3d_camera` when head tracking starts
+- `SiteFooter` must render outside `<main>`: inside it, the footer picks up depth effects and
+  leaks into the page's markdown sibling (fixed on `/privacy`, 2026-12-19)
 
 - Input, best first, falling back per frame: webcam head tracking → phone tilt → mouse → idle drift
 - `components/parallax-easter-egg.tsx` (toggle, inputs, chip) · `lib/parallax/head-tracker.ts`

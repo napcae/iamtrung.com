@@ -5,7 +5,10 @@
 // flat screen reads as a window with depth behind and in front of it.
 //
 // Toggle: Konami code (↑ ↑ ↓ ↓ ← → ← → B A), five quick taps on any [data-p3d-trigger]
-// element (the homepage portrait), or ?3d in the URL. Esc, the same gesture again, or the
+// element (the homepage portrait), the footer glyph ([data-p3d-toggle]), or ?3d in the URL.
+// Breadcrumbs for finding it: a console whisper, a "two more / one more" whisper while
+// tapping the portrait, and the footer glyph. Spec + internal note: TrungOPS
+// context/website/easter-egg.md. Esc, the same gesture again, or the
 // chip's "Turn off" leaves it. Stays on for the tab session (sessionStorage).
 //
 // Input, best first, falling back gently and per frame:
@@ -30,6 +33,7 @@ import {
   pointerToViewer,
   sequenceMatcher,
   tapMatcher,
+  tapWhisper,
   tiltToViewer,
 } from "@/lib/parallax/signal.mjs"
 import type { HeadTracker, Viewer } from "@/lib/parallax/head-tracker"
@@ -37,7 +41,7 @@ import { findRoomHost, mountRoom, type Room } from "@/lib/parallax/room"
 
 type Source = "camera" | "tilt" | "pointer" | "drift" | "still"
 type CameraState = "idle" | "asking" | "loading" | "ready" | "none" | "blocked" | "failed"
-type Via = "konami" | "taps" | "url" | "session"
+type Via = "konami" | "taps" | "footer" | "url" | "session"
 
 const STORAGE_KEY = "p3d"
 const ROOT_CLASS = "parallax-3d"
@@ -59,6 +63,10 @@ export function ParallaxEasterEgg() {
   const [on, setOn] = useState(false)
   const [source, setSource] = useState<Source>("still")
   const [camera, setCamera] = useState<CameraState>("idle")
+  const [found, setFound] = useState(false) // "You found it." for a moment after a find
+  const [whisper, setWhisper] = useState<string | null>(null)
+  const whisperTimer = useRef(0)
+  const foundTimer = useRef(0)
 
   // Everything the animation loop reads lives in refs, so the loop never re-subscribes.
   const onRef = useRef(false)
@@ -222,7 +230,13 @@ export function ParallaxEasterEgg() {
       cameraWanted.current = true
       startCamera()
       loop()
-      if (via !== "session") trackEvent("easter_egg_3d", { via })
+      if (via !== "session") {
+        trackEvent("easter_egg_3d", { via })
+        setWhisper(null)
+        setFound(true)
+        window.clearTimeout(foundTimer.current)
+        foundTimer.current = window.setTimeout(() => setFound(false), 2600)
+      }
     },
     [loop, startCamera],
   )
@@ -266,10 +280,22 @@ export function ParallaxEasterEgg() {
     const onTap = (e: PointerEvent) => {
       const el = e.target as Element | null
       if (!el?.closest?.("[data-p3d-trigger]")) return
-      if (taps(performance.now())) toggle("taps", true)
+      const { taps: count, fired } = taps(performance.now())
+      if (fired) return toggle("taps", true)
+      // Teach the gesture while it happens, but only on the way in.
+      const hint = onRef.current ? null : tapWhisper(count)
+      if (!hint) return
+      setWhisper(hint)
+      window.clearTimeout(whisperTimer.current)
+      whisperTimer.current = window.setTimeout(() => setWhisper(null), 1800)
+    }
+    const onClick = (e: MouseEvent) => {
+      const el = e.target as Element | null
+      if (el?.closest?.("[data-p3d-toggle]")) toggle("footer", true)
     }
     window.addEventListener("keydown", onKey)
     document.addEventListener("pointerup", onTap)
+    document.addEventListener("click", onClick)
 
     const params = new URLSearchParams(window.location.search)
     let restored = false
@@ -283,6 +309,9 @@ export function ParallaxEasterEgg() {
     return () => {
       window.removeEventListener("keydown", onKey)
       document.removeEventListener("pointerup", onTap)
+      document.removeEventListener("click", onClick)
+      window.clearTimeout(whisperTimer.current)
+      window.clearTimeout(foundTimer.current)
     }
   }, [disable, enable, toggle])
 
@@ -347,9 +376,21 @@ export function ParallaxEasterEgg() {
     [stopCamera],
   )
 
-  if (!on) return null
+  if (!on) {
+    if (!whisper) return null
+    return (
+      <div
+        role="status"
+        aria-live="polite"
+        className="p3d-chip fixed bottom-4 left-4 z-50 bg-earth-dark px-4 py-3 text-xs italic text-earth-background shadow-lg print:hidden"
+      >
+        {whisper}
+      </div>
+    )
+  }
 
   const label = (() => {
+    if (found) return "You found it."
     if (source === "camera") return "Head tracking. The camera feed stays on this device."
     if (camera === "asking") return "Asking for the camera…"
     if (camera === "loading") return "Warming up head tracking…"

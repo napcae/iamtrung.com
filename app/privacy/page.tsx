@@ -118,9 +118,9 @@ export default function PrivacyPage() {
             </div>
           </div>
         </section>
-
-        <SiteFooter />
       </main>
+
+      <SiteFooter />
     </div>
   )
 }

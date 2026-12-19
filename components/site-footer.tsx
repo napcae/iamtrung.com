@@ -26,6 +26,24 @@ const LINKS: { href: string; label: string }[] = [
 
 const linkClass = "text-sm text-earth-muted hover:text-earth-dark transition-colors"
 
+// The one visible breadcrumb to the hidden 3D mode (components/parallax-easter-egg.tsx):
+// readers who know the Konami code get the wink, anyone who taps it gets the mode. A real
+// button, so it also works from a keyboard or a screen reader. The egg listens for clicks
+// on [data-p3d-toggle]; nothing here needs to be a client component.
+function EggGlyph() {
+  return (
+    <button
+      type="button"
+      data-p3d-toggle
+      title="Psst."
+      aria-label="Toggle the hidden 3D mode"
+      className="text-xs tracking-[0.25em] text-earth-muted hover:text-earth-accent transition-colors print:hidden"
+    >
+      ↑↑↓↓←→←→BA
+    </button>
+  )
+}
+
 export function SiteFooter({ variant = "wide" }: { variant?: "wide" | "narrow" }) {
   const links = LINKS.map((link) => (
     <Link key={link.href} href={link.href} className={linkClass}>
@@ -40,7 +58,10 @@ export function SiteFooter({ variant = "wide" }: { variant?: "wide" | "narrow" }
           <nav className="flex flex-wrap gap-x-6 gap-y-3">{links}</nav>
           <div className="flex justify-between items-center gap-6">
             <p className="text-sm text-earth-muted">© {new Date().getFullYear()} Trung Nguyen</p>
-            <SocialIcons />
+            <div className="flex items-center gap-6">
+              <EggGlyph />
+              <SocialIcons />
+            </div>
           </div>
         </div>
       </footer>
@@ -56,7 +77,8 @@ export function SiteFooter({ variant = "wide" }: { variant?: "wide" | "narrow" }
           </p>
           <nav className="flex flex-wrap gap-x-8 gap-y-3">{links}</nav>
         </div>
-        <div className="mt-8 flex justify-end">
+        <div className="mt-8 flex items-center justify-between gap-6">
+          <EggGlyph />
           <SocialIcons />
         </div>
       </div>
