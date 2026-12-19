@@ -122,9 +122,14 @@ Esc / "Turn off" leaves it.
 - Input, best first, falling back per frame: webcam head tracking → phone tilt → mouse → idle drift
 - `components/parallax-easter-egg.tsx` (toggle, inputs, chip) · `lib/parallax/head-tracker.ts`
   (camera + on-device MediaPipe face detector) · `lib/parallax/signal.mjs` (pure maths, tested)
-- Depth is CSS only (`app/globals.css`, "3D parallax easter egg"): h1/h2/h3/blockquote/img get
-  automatic depth; add `data-depth` + `style={{ "--d": n }}` for anything else. Keep buttons and
-  links at depth 0
+- Depth is CSS only (`app/globals.css`, "3D parallax easter egg"): h1/h2/h3, uppercase labels,
+  quote text and images get automatic depth; add `data-depth` + `style={{ "--d": n }}` for
+  anything else. Keep buttons and links at depth 0. Floating text casts a shadow that stays on
+  the page; framed photos get a window effect + glass glare
+- The room: `lib/parallax/room.ts` mounts a true-perspective box (grid walls, targets hanging on
+  strings with floor shadows) behind the page's first `main section` (or `[data-p3d-room]`),
+  re-homed on client navigation. Targets are placed to stay clear of the copy at full depth;
+  check desktop + phone screenshots if a hero layout changes
 - MediaPipe runtime is self-hosted: `scripts/copy-mediapipe-wasm.mjs` copies it from
   `node_modules` into `public/mediapipe/wasm/` (gitignored) before `dev` and `build`. The model
   `public/mediapipe/blaze_face_short_range.tflite` is committed. Never switch to the CDN

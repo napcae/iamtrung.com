@@ -17,10 +17,13 @@
 // over with no error state. The page stays fully usable throughout; buttons and links
 // stay on the screen plane (depth 0) so nothing slides away from the cursor.
 //
-// Depth layers are plain CSS (app/globals.css, "3D parallax easter egg"), driven by three
-// custom properties written here: --p3d-x, --p3d-y, --p3d-z.
+// Depth layers are plain CSS (app/globals.css, "3D parallax easter egg"), driven by custom
+// properties written here: --p3d-x, --p3d-y, --p3d-z and --p3d-reveal (0 = flat page,
+// 1 = full depth; springs open on activation and folds flat on exit). Behind the first
+// section a true-perspective room is mounted (lib/parallax/room.ts).
 
 import { useCallback, useEffect, useRef, useState } from "react"
+import { usePathname } from "next/navigation"
 import {
   approach,
   driftAt,
@@ -30,6 +33,7 @@ import {
   tiltToViewer,
 } from "@/lib/parallax/signal.mjs"
 import type { HeadTracker, Viewer } from "@/lib/parallax/head-tracker"
+import { findRoomHost, mountRoom, type Room } from "@/lib/parallax/room"
 
 type Source = "camera" | "tilt" | "pointer" | "drift" | "still"
 type CameraState = "idle" | "asking" | "loading" | "ready" | "none" | "blocked" | "failed"
@@ -72,6 +76,9 @@ export function ParallaxEasterEgg() {
   const current = useRef<Viewer>({ x: 0, y: 0, z: 0 })
   const frame = useRef(0)
   const sourceRef = useRef<Source>("still")
+  const reveal = useRef({ value: 0, velocity: 0 })
+  const room = useRef<Room | null>(null)
+  const pathname = usePathname()
 
   const stopCamera = useCallback(() => {
     cameraRun.current += 1 // invalidates any start still in flight
@@ -159,15 +166,33 @@ export function ParallaxEasterEgg() {
       root.style.setProperty("--p3d-y", c.y.toFixed(4))
       root.style.setProperty("--p3d-z", c.z.toFixed(4))
 
+      // Reveal: an underdamped spring, so the page opens into depth with a slight overshoot
+      // and folds back flat on exit. Reduced motion: no overshoot.
+      const r = reveal.current
+      const goal = onRef.current ? 1 : 0
+      const stiffness = 70
+      const damping = reduced ? 2 * Math.sqrt(stiffness) : 11
+      const s = dt / 1000
+      r.velocity += (stiffness * (goal - r.value) - damping * r.velocity) * s
+      r.value += r.velocity * s
+      root.style.setProperty("--p3d-reveal", Math.max(0, r.value).toFixed(4))
+      room.current?.update(c.x, c.y, c.z)
+
       if (src !== sourceRef.current) {
         sourceRef.current = src
         setSource(src)
       }
 
       // Turned off: keep animating until the page has eased back flat, then let go.
-      if (!onRef.current && Math.abs(c.x) + Math.abs(c.y) + Math.abs(c.z) < 0.003) {
+      const flat = Math.abs(c.x) + Math.abs(c.y) + Math.abs(c.z) < 0.003
+      const folded = r.value < 0.002 && Math.abs(r.velocity) < 0.01
+      if (!onRef.current && flat && folded) {
+        r.value = 0
+        r.velocity = 0
+        room.current?.destroy()
+        room.current = null
         root.classList.remove(ROOT_CLASS)
-        ;["--p3d-x", "--p3d-y", "--p3d-z"].forEach((v) => root.style.removeProperty(v))
+        ;["--p3d-x", "--p3d-y", "--p3d-z", "--p3d-reveal"].forEach((v) => root.style.removeProperty(v))
         frame.current = 0
         return
       }
@@ -187,7 +212,9 @@ export function ParallaxEasterEgg() {
       }
       onRef.current = true
       tilt.current.base = null
-      document.documentElement.classList.add(ROOT_CLASS)
+      const root = document.documentElement
+      if (!root.classList.contains(ROOT_CLASS)) root.style.setProperty("--p3d-reveal", "0")
+      root.classList.add(ROOT_CLASS)
       try {
         sessionStorage.setItem(STORAGE_KEY, "1")
       } catch {}
@@ -223,10 +250,18 @@ export function ParallaxEasterEgg() {
     const konami = sequenceMatcher()
     const taps = tapMatcher(5, 2000)
 
+    // The code's own ↓ ↓ scroll the page. Remember where the reader was when the sequence
+    // began (keydown fires before the scroll) and glide back there once it completes.
+    const scrolls: number[] = []
     const onKey = (e: KeyboardEvent) => {
       if (isTypingTarget(e.target)) return
       if (e.key === "Escape" && onRef.current) return disable()
-      if (konami(e.key)) toggle("konami", true)
+      scrolls.push(window.scrollY)
+      if (scrolls.length > 10) scrolls.shift()
+      if (konami(e.key)) {
+        toggle("konami", true)
+        window.scrollTo({ top: scrolls[0], behavior: "smooth" })
+      }
     }
     const onTap = (e: PointerEvent) => {
       const el = e.target as Element | null
@@ -290,12 +325,24 @@ export function ParallaxEasterEgg() {
     }
   }, [on, startCamera, stopCamera])
 
+  // The room lives in the page's first section, so re-home it on every client navigation.
+  // It is torn down by the animation loop once the exit fold has finished, not here.
+  useEffect(() => {
+    if (!on) return
+    const host = findRoomHost()
+    if (room.current && (room.current.host === host && host?.isConnected)) return
+    room.current?.destroy()
+    room.current = host ? mountRoom(host) : null
+  }, [on, pathname])
+
   // Release the camera if the component ever unmounts (also lets React's dev-mode
   // double mount re-run enable() instead of finding it half started).
   useEffect(
     () => () => {
       stopCamera()
       onRef.current = false
+      room.current?.destroy()
+      room.current = null
     },
     [stopCamera],
   )
