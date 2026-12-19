@@ -22,6 +22,10 @@ Booking links on this site go to **Cal.com**, a third-party scheduling service. 
 
 If you email [mail@ctnguyen.net](mailto:mail@ctnguyen.net), that message and your address are kept only for as long as needed to answer you and, if relevant, to maintain a record of the working relationship that follows. It is never sold, rented, or shared with third parties for their own marketing.
 
+## The hidden 3D mode
+
+This site has an optional, hidden 3D mode. It stays off unless you switch it on yourself. If you do, your browser asks whether this page may use your camera, so it can follow where your head is. The camera image is processed entirely on your device, by a face detector loaded from this site. It is never shown, recorded, stored, or sent anywhere, and the camera switches off when you turn the mode off or leave the tab. If you say no, or have no camera, the mode follows your mouse or how you tilt your phone instead. Analytics only records that the mode was switched on.
+
 ## Cookies
 
 This site does not use advertising or cross-site tracking cookies. Microsoft Clarity may set a small number of first-party cookies to distinguish sessions; you can block these in your browser without losing access to any page on this site.
@@ -33,28 +37,6 @@ Under GDPR, you can ask for a copy of the data held about you, ask for it to be 
 ## Changes
 
 If this policy changes in a way that matters, the effective date above will change too. Material changes will be reflected here before they take effect.
-
-© 2026 Trung Nguyen. All rights reserved.
-
-[Home](/)
-
-[About](/about)
-
-[Diagnostic](/founder-diagnostic)
-
-[Essays](/essays)
-
-[Case studies](/case-studies)
-
-[FAQ](/essays/what-happens-in-a-diagnostic)
-
-[Media](/media)
-
-[Clinic](/clinic)
-
-[InnerNet](/the-innernet)
-
-[Contact](/#contact)
 
 ---
 Source: https://iamtrung.com/privacy
