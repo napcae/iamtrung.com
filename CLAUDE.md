@@ -113,6 +113,24 @@ nav or sitemap), forwarded person to person. Do not put them in Google Docs.
 - Styling: `.branded-doc` in `app/globals.css`, per `brand/guidelines.md`; testimonial attributions are italicized in the markdown and render as citations
 - Updating content never changes the URL — that's the point
 
+## 3D parallax easter egg
+
+Hidden, off by default, site-wide (mounted in `app/layout.tsx`). Toggle: Konami code
+(↑ ↑ ↓ ↓ ← → ← → B A), five quick taps on the homepage portrait (`data-p3d-trigger`), or `?3d`.
+Esc / "Turn off" leaves it.
+
+- Input, best first, falling back per frame: webcam head tracking → phone tilt → mouse → idle drift
+- `components/parallax-easter-egg.tsx` (toggle, inputs, chip) · `lib/parallax/head-tracker.ts`
+  (camera + on-device MediaPipe face detector) · `lib/parallax/signal.mjs` (pure maths, tested)
+- Depth is CSS only (`app/globals.css`, "3D parallax easter egg"): h1/h2/h3/blockquote/img get
+  automatic depth; add `data-depth` + `style={{ "--d": n }}` for anything else. Keep buttons and
+  links at depth 0
+- MediaPipe runtime is self-hosted: `scripts/copy-mediapipe-wasm.mjs` copies it from
+  `node_modules` into `public/mediapipe/wasm/` (gitignored) before `dev` and `build`. The model
+  `public/mediapipe/blaze_face_short_range.tflite` is committed. Never switch to the CDN
+- Camera frames never leave the device and are never drawn on the page; disclosed on `/privacy`
+  ("The hidden 3D mode"). Change that section if the behaviour changes
+
 ## Analytics
 
 Both in `components/analytics.tsx`:

@@ -209,3 +209,59 @@ h1, h2 {
     font-size: 8pt;
   }
 }
+
+/* ---------------------------------------------------------------------------
+   3D parallax easter egg (components/parallax-easter-egg.tsx)
+   Off by default: nothing here applies until html.parallax-3d is set.
+   --p3d-x / --p3d-y: viewer position in [-1, 1]; --p3d-z: leaning in.
+   --d: depth. Positive floats in front of the screen and moves against the viewer,
+   negative sits behind it and moves with them, 0 is the screen plane.
+   Body text, buttons and links get no depth: reading and clicking never chase the effect.
+   --------------------------------------------------------------------------- */
+html.parallax-3d main {
+  --p3d-unit: 7px; /* shift per unit of depth at full lean */
+  overflow-x: clip;
+}
+@media (max-width: 640px) {
+  /* Phone gutters are 24px: keep the frontmost layer (depth 3) well inside them. */
+  html.parallax-3d main {
+    --p3d-unit: 4px;
+  }
+}
+html.parallax-3d main h1 {
+  --d: 3;
+}
+html.parallax-3d main h2 {
+  --d: 2;
+}
+html.parallax-3d main h3,
+html.parallax-3d main blockquote {
+  --d: 1.2;
+}
+html.parallax-3d main img:not([data-nimg="fill"]) {
+  --d: -1.5;
+}
+html.parallax-3d main h1,
+html.parallax-3d main h2,
+html.parallax-3d main h3,
+html.parallax-3d main blockquote,
+html.parallax-3d main img:not([data-nimg="fill"]),
+html.parallax-3d main [data-depth] {
+  translate: calc(var(--p3d-x) * var(--d) * -1 * var(--p3d-unit)) calc(var(--p3d-y) * var(--d) * -1 * var(--p3d-unit));
+  scale: calc(1 + var(--p3d-z) * var(--d) * 0.012);
+  will-change: translate, scale;
+}
+/* Headlines float: their shadow stays on the screen plane, so it slides out from under them. */
+html.parallax-3d main h1,
+html.parallax-3d main h2 {
+  text-shadow: calc(var(--p3d-x) * 5px) calc(var(--p3d-y) * 5px + 3px) 14px rgb(26 47 35 / 0.14);
+}
+/* Framed photos read as a window: the picture sits well behind the frame and moves with
+   the viewer inside it. Next/Image "fill" images always sit in a positioned frame.
+   Percentages are of the image itself: scaled to at least 114% there is a 7% margin per
+   side, and the shift never exceeds 6%, so the frame never shows an empty edge. */
+html.parallax-3d main img[data-nimg="fill"] {
+  translate: calc(var(--p3d-x) * 6%) calc(var(--p3d-y) * 6%);
+  scale: calc(1.16 - max(var(--p3d-z), 0) * 0.02);
+  will-change: translate, scale;
+}

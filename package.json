@@ -3,16 +3,17 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
-    "dev": "next dev",
-    "build": "next build && node scripts/generate-markdown-siblings.mjs && node scripts/verify-agent-readiness.mjs",
+    "dev": "node scripts/copy-mediapipe-wasm.mjs && next dev",
+    "build": "node scripts/copy-mediapipe-wasm.mjs && next build && node scripts/generate-markdown-siblings.mjs && node scripts/verify-agent-readiness.mjs",
     "pdf": "node scripts/generate-pdfs.mjs",
     "start": "next start",
     "lint": "next lint",
-    "test": "node --test scripts/lib/*.test.mjs infra/*.test.mjs"
+    "test": "node --test scripts/lib/*.test.mjs infra/*.test.mjs lib/parallax/*.test.mjs"
   },
   "dependencies": {
     "@emotion/is-prop-valid": "latest",
     "@hookform/resolvers": "^3.9.1",
+    "@mediapipe/tasks-vision": "1.5.0",
     "@radix-ui/react-accordion": "1.2.2",
     "@radix-ui/react-alert-dialog": "1.1.4",
     "@radix-ui/react-aspect-ratio": "1.1.1",
